@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Fuel tracker - Tabletop Conversions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:#1d2428;color:#E9F2ED;line-height:1.6;}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+a{color:#88D7CD;}
+header{background:rgba(11,19,37,.96);border-bottom:1px solid #1d2428;padding:14px 0;}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;}
+.brand{font-family:Verdana,Geneva,sans-serif;font-weight:bold;font-size:1.05rem;color:#F2B53A;}
+.brand small{display:block;color:#A9CDBE;font-weight:normal;font-size:.7rem;}
+.nav-cta{border:2px solid #F2B53A;color:#F2B53A;padding:8px 20px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;}
+h1{font-size:1.9rem;color:#E9F2ED;}
+h1 span{color:#88D7CD;}
+h2{font-size:1.3rem;color:#88D7CD;margin:0 0 14px;}
+section{padding:32px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.body{font-size:1rem;}
+.note{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:#A9CDBE;line-height:1.5;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}
+th{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;color:#A9CDBE;text-align:left;padding:8px 10px;border-bottom:2px solid #88D7CD;}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top;font-size:.92rem;}
+.banner{background:rgba(0,0,0,.35);border:1px solid #FF6B5B;border-radius:8px;padding:12px 18px;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:#FF6B5B;margin:24px 0 0;}
+.card{display:block;border:1px solid rgba(255,255,255,.18);border-left:8px solid #88D7CD;border-radius:10px;padding:16px 20px;margin:12px 0;text-decoration:none;color:#E9F2ED;background:rgba(255,255,255,.04);}
+.card:hover{background:rgba(255,255,255,.09);}
+.card b{font-size:1.1rem;color:#88D7CD;}
+.card .sub{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:#A9CDBE;}
+.locked{opacity:.45;}
+.videoslot{border:2px dashed #88D7CD;border-radius:12px;padding:44px 24px;text-align:center;font-family:Verdana,Geneva,sans-serif;color:#A9CDBE;margin:16px 0;}
+.perma{font-family:Verdana,Geneva,sans-serif;font-size:.8rem;background:rgba(0,0,0,.3);border:1px solid #88D7CD;border-radius:8px;padding:10px 16px;margin:10px 0;word-break:break-all;}
+footer{padding:30px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:#A9CDBE;}
+
+.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;flex-basis:100%;}
+.sitenav a{flex:0 0 auto;white-space:nowrap;max-width:100%;box-sizing:border-box;font-family:Verdana,Geneva,sans-serif;font-size:.72rem;line-height:1.25;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
+.sitenav a.here{color:#0B1325;background:#F2B53A;border-color:#F2B53A;font-weight:bold;}@media(max-width:430px){.sitenav{gap:6px;row-gap:6px;}.sitenav a{font-size:.68rem;padding:6px 11px;}}
+.tag{display:inline-block;font-family:Verdana,Geneva,sans-serif;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.tag.pend{color:#F2B53A;border:1px solid #F2B53A}.tag.fc{color:#FF6B5B;border:1px solid #FF6B5B}
+.big{font-family:Verdana,Geneva,sans-serif;font-size:2rem;font-weight:bold;color:#F2B53A;line-height:1.1}
+.stat{border:1px solid rgba(255,255,255,.18);border-left:8px solid #F2B53A;border-radius:10px;padding:14px 18px;margin:12px 0;background:rgba(255,255,255,.04)}
+.stat .lbl{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:#A9CDBE}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem}
+.bar .n{width:92px;flex:none}.bar .t{flex:1;background:rgba(255,255,255,.08);border-radius:5px;height:14px}.bar .f{height:14px;border-radius:5px;background:#88D7CD}.bar .p{width:38px;text-align:right;flex:none}
+h3{font-family:Verdana,Geneva,sans-serif;font-size:.9rem;color:#E9F2ED;margin:18px 0 6px}
+</style>
+</head>
+<body><header><div class="wrap">
+  <div class="brand">Tabletop Conversions<small>Drive past the fuel price.</small></div>
+  <a class="nav-cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through.">WhatsApp us</a><nav class="sitenav" aria-label="Site pages"><a href='/'>Home</a><a href='/board'>Live board</a><a class='here' href='/fuel-tracker'>Fuel tracker</a><a href='/tracker'>Monthly data</a><a href='/economy'>Economy</a><a href='/data-centres'>Data centres &amp; electricity</a></nav>
+</div></header>
+<main class="wrap">
+<section>
+  <h1>Fuel <span>tracker</span></h1>
+  <p class="body">Tabletop Conversions' market-intelligence tracker: where South Africa's fuel comes from, what we still make at home, what is being built, and what is coming at the pump. We watch this space so you can plan around it, and we are the agency that lays out your options for converting the vehicle you already have.</p>
+  <p class="note">Every figure names its publisher and period and links to the source, listed under each section. Research prepared 1 December 2026.</p>
+</section>
+<section>
+  <h2>1. How much fuel we import</h2>
+  <div class="stat"><div class="big">60-64%</div><div class="lbl">of South Africa's finished fuel is imported </div></div>
+  <div class="stat"><div class="big">94%</div><div class="lbl">of diesel is imported </div></div>
+  <div class="stat"><div class="big">77%</div><div class="lbl">of petrol is imported </div></div>
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.gov.za/news/media-statements/mineral-and-petroleum-resources-fuel-supply-and-prices-10-mar-2026">DMPR fuel supply statement, 10 Mar 2026</a> · <a href="https://cefgroup.co.za/wp-content/uploads/2026/09/CEF-Media-Statement-9-September-2026.pdf">CEF media statement, 9 Sep 2026 (61% of finished-product supply imported)</a> · <a href="https://www.dee.gov.za/wp-content/uploads/2026/08/South-African-Energy-Sector-Report-2025-Preliminary.pdf">DEE Energy Sector Report 2025 (2023 balance, 64%)</a> · <a href="https://www.parliament.gov.za/storage/app/media/Docs/hansard/01mfgh4vqebdhkps6o35hybjq2binzrfd6.pdf">Parliament hansard, 25 Mar 2026 (60%)</a> · <a href="https://fuelsindustry.org.za/wp-content/uploads/2025/05/Annual-Report-2024.pdf">FIASA Annual Report 2024 (diesel 94%, petrol 77%)</a></p>
+</section>
+<section>
+  <h2>2. Where it comes from (2024)</h2>
+  <p class="note">Import origins, 2024 full-year customs data.</p>
+  <h3>Diesel</h3><div class="bar"><span class="n">Oman</span><span class="t"><span class="f" style="display:block;width:34%"></span></span><span class="p">34%</span></div><div class="bar"><span class="n">India</span><span class="t"><span class="f" style="display:block;width:20%"></span></span><span class="p">20%</span></div><div class="bar"><span class="n">UAE</span><span class="t"><span class="f" style="display:block;width:12%"></span></span><span class="p">12%</span></div><div class="bar"><span class="n">Bahrain</span><span class="t"><span class="f" style="display:block;width:11%"></span></span><span class="p">11%</span></div>
+  <h3>Petrol</h3><div class="bar"><span class="n">UAE</span><span class="t"><span class="f" style="display:block;width:35%"></span></span><span class="p">35%</span></div><div class="bar"><span class="n">India</span><span class="t"><span class="f" style="display:block;width:24%"></span></span><span class="p">24%</span></div><div class="bar"><span class="n">Italy</span><span class="t"><span class="f" style="display:block;width:12%"></span></span><span class="p">12%</span></div><div class="bar"><span class="n">Saudi Arabia</span><span class="t"><span class="f" style="display:block;width:11%"></span></span><span class="p">11%</span></div>
+  <h3>Jet fuel</h3><div class="bar"><span class="n">UAE</span><span class="t"><span class="f" style="display:block;width:47%"></span></span><span class="p">47%</span></div><div class="bar"><span class="n">Saudi Arabia</span><span class="t"><span class="f" style="display:block;width:24%"></span></span><span class="p">24%</span></div>
+  <h3>LPG</h3><div class="bar"><span class="n">USA</span><span class="t"><span class="f" style="display:block;width:86%"></span></span><span class="p">86%</span></div>
+  <h3>Crude oil</h3><div class="bar"><span class="n">Nigeria</span><span class="t"><span class="f" style="display:block;width:48%"></span></span><span class="p">48%</span></div><div class="bar"><span class="n">Saudi Arabia</span><span class="t"><span class="f" style="display:block;width:18%"></span></span><span class="p">18%</span></div><div class="bar"><span class="n">Angola</span><span class="t"><span class="f" style="display:block;width:15%"></span></span><span class="p">15%</span></div>
+  <p class="note">Shares shown are the top origins only, so each group adds up to less than 100%.</p>
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.dmpr.gov.za/Portals/0/Resources/Publications/Reports/Energy%20Sector%20Reports/SA%20Energy%20Trade%20Report/2024-South-African-Energy-Trade-Report.pdf">DEE 2024 South African Energy Trade Report (customs data)</a> · <a href="https://theconversation.com/south-africas-fuel-supply-and-the-iran-war-data-black-holes-and-low-strategic-stock-put-the-country-at-risk-283913">The Conversation, data-quality warning, 28 May 2026</a></p>
+</section>
+<section>
+  <h2>3. The 2026 shift</h2>
+  <div class="stat"><div class="big">65% to under 20%</div><div class="lbl">Gulf share of refined imports, Q1 to Q2 2026, after the Iran war. The US, Nigeria and Atlantic suppliers are filling in. </div></div>
+  <div class="stat"><div class="big">~R70bn</div><div class="lbl">diesel import bill in Q2 2026, about double last year </div></div>
+<p class="note" style="margin-top:12px">Sources: <a href="https://tips.org.za/images/The_Real_Economy_Bulletin_-_Second_Quarter_2026.pdf">TIPS Real Economy Bulletin, Q2 2026</a> · <a href="https://www.moneyweb.co.za/news/economy/sas-fuel-import-bill-surges-to-highest-level-since-1994/">Moneyweb using TIPS/SARS data, 7 Oct 2026</a> · <a href="https://www.engineeringnews.co.za/article/industry-body-confirms-shift-in-sources-of-south-african-fuel-imports-2026-04-20">Engineering News on FIASA sourcing shift, 20 Apr 2026</a></p>
+</section>
+<section>
+  <h2>4. What we still make at home</h2>
+  <table><tr><th>Plant</th><th>Capacity</th><th>Status</th></tr>
+  <tr><td>Astron Energy, Cape Town</td><td>100,000 b/d</td><td>Operating</td></tr>
+  <tr><td>Natref</td><td>108,500 b/d</td><td>Operating, reliability issues</td></tr>
+  <tr><td>Sasol Secunda (coal-to-liquids)</td><td>~150,000 b/d</td><td>Operating</td></tr>
+  <tr><td>SAPREF, Enref, PetroSA GTL</td><td>-</td><td>Lost capacity</td></tr></table>
+  
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.gov.za/news/media-statements/mineral-and-petroleum-resources-fuel-supply-and-prices-10-mar-2026">DMPR fuel supply statement, 10 Mar 2026</a> · <a href="https://www.astronenergy.co.za/about-us/refinery/">Astron refinery page</a> · <a href="https://sasol.com/sites/default/files/2026-06/Business%20overview%20document.pdf">Sasol Business Overview, Jun 2026</a> · <a href="https://sasol.com/sasol-sens/202610210001a-s605292">Sasol SENS on Natref, 21 Oct 2026</a> · <a href="https://cefgroup.co.za/2026/09/23/cef-group-presents-five-year-financial-performance-governance-outcomes-and-sanpc-development-progress-to-parliament/">CEF presentation to Parliament, 23 Sep 2026</a></p>
+</section>
+<section>
+  <h2>5. What is being built</h2>
+  <table><tr><th>Project</th><th>Size and cost</th><th>Timing</th></tr>
+  <tr><td>PetroSA GTL restart, Phase 1</td><td>~18,000 b/d, R5.8bn</td><td>-</td></tr>
+  <tr><td>PetroSA GTL, Phase 2</td><td>~46,000 b/d, R8.5bn</td><td>-</td></tr>
+  <tr><td>SANPC / SAPREF rebuild</td><td>~400,000 b/d, ~US$7.15bn total</td><td>Final investment decision 2027/28; 6-7 years to full delivery</td></tr>
+  <tr><td>Astron Clean Fuels II upgrade</td><td>R6bn</td><td>By July 2027</td></tr></table>
+  
+<p class="note" style="margin-top:12px">Sources: <a href="https://cefgroup.co.za/2026/09/23/cef-group-presents-five-year-financial-performance-governance-outcomes-and-sanpc-development-progress-to-parliament/">CEF presentation to Parliament, 23 Sep 2026 (PetroSA and SANPC phases)</a> · <a href="https://www.reuters.com/business/energy/south-africa-faces-8-billion-bill-revive-state-owned-refineries-2026-09-23/">Reuters on state refinery revival cost, 23 Sep 2026</a> · <a href="https://www.reuters.com/business/finance/glencores-south-african-refinery-invests-cleaner-fuels-2025-03-26/">Reuters on Astron Clean Fuels II investment, 26 Mar 2025</a></p>
+</section>
+<section>
+  <h2>6. LPG</h2>
+  <div class="stat"><div class="big">+37%</div><div class="lbl">LPG demand growth in 2025, to about 758,000 tonnes a year </div></div>
+  <div class="stat"><div class="big">~600,000 t</div><div class="lbl">imported a year, mostly from the US </div></div>
+  <table><tr><th>Project</th><th>Detail</th></tr>
+  <tr><td>Durban LPG terminal (WASAA / CEF)</td><td>R1.4bn, 50,000 m3, due 2027</td></tr>
+  <tr><td>Saldanha LPG pipeline</td><td>Tender closes 3 December 2026</td></tr>
+  <tr><td>Sunrise Energy, Saldanha</td><td>Expansion under way</td></tr></table>
+  
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2905636-energy-shortfalls-drive-lpg-demand-in-emerging-markets">Argus citing Kpler, 17 Nov 2026 (demand, imports)</a> · <a href="https://www.transnet.net/getFile.ashx?id=34307">Transnet Lot 100 LPG terminal agreement, 12 Dec 2025</a> · <a href="https://cefgroup.co.za/current-tenders/">CEF current tenders (Saldanha LPG pipeline)</a> · <a href="https://www.sunriseenergy.co.za/facilities/">Sunrise Energy facilities</a></p>
+</section>
+<section>
+  <h2>7. At the pump on 2 December</h2>
+  <div class="stat"><div class="lbl">Official price move, effective 2 December 2026 <span class="tag pend">official</span></div><div class="big" style="font-size:1.25rem;white-space:normal">Petrol 93 and 95: &minus;R3.52/l</div><div class="big" style="font-size:1.25rem;white-space:normal">Diesel 0.05%: &minus;48.19c/l</div><div class="big" style="font-size:1.25rem;white-space:normal">Diesel 0.005%: &minus;94.19c/l</div><div class="lbl">Announced by the Minister of Mineral and Petroleum Resources on 1 December 2026. The statement gives the main reasons: the average Brent crude price fell from US$108 to US$95.78, the rand weakened from R16.55 to R16.90 to the dollar, and part of the temporary general fuel levy relief ends on 2 December (<a href="https://www.sars.gov.za/wp-content/uploads/2026/Legal-LSec-CE-TA-2026-85-R8156-GG-55680-Sch1-P5A-1-5a-188-Fuel-levy-relief-petrol-and-diesel-from-2-Dec-2026-to-5-Jan-2027-6-November-2026.pdf">the levy becomes 329 c/l for petrol and 266 c/l for diesel, per the SARS gazette</a>).</div></div>
+<div class="stat" style="border-left-color:#88D7CD"><div class="lbl">LPG maximum retail price, effective 2 December 2026 <span class="tag pend">official</span></div><div class="big" style="font-size:1.25rem;white-space:normal">LPG: +168 c/kg</div><div class="big" style="font-size:1.25rem;white-space:normal">Western Cape: +181 c/kg</div><div class="lbl">LPG has its own price formula, set apart from petrol and diesel. The statement gives higher propane and butane prices as the reason, and the annual adjustment of the pricing elements, which adds 39.0 c/kg at the coast and 44.06 c/kg inland (Gauteng). <div class="lbl" style="margin-top:10px"><b style="color:#F2B53A">In litres:</b> the official LPG figures are per kilogram. At about 0.54 kg per litre (<a href="https://awsgroup.co.za/data/L.P.G.pdf">Afrox LPG handbook, liquid LPG at 15&deg;C</a>), the maximum retail prices for 2 December 2026 to 5 January 2027, including VAT, are (<a href="https://cefgroup.co.za/wp-content/uploads/2026/12/Press-Release-27-November-2026-Change-02-December-2026.pdf">Central Energy Fund press release for the Department, 27 Nov 2026</a>):<br>&bull; <b>Coast (zone 1A):</b> R38.02 per kg, about R20.53 per litre.<br>&bull; <b>Inland, Gauteng (zone 9C, Johannesburg):</b> R41.32 per kg, about R22.31 per litre. The rise is +168 c/kg, about +91 c per litre.<br>&bull; <b>Western Cape, LPG imported through Saldanha Bay:</b> R40.97 per kg, about R22.12 per litre. The rise is +181 c/kg, about +98 c per litre.<br>The rises are in the <a href="https://www.gov.za/news/media-statements/minister-gwede-mantashe-announces-adjustment-fuel-prices-effective-2-1">official statement</a>.<br><a href="https://www.gov.za/news/media-statements/minister-gwede-mantashe-announces-adjustment-fuel-prices-effective-2-1">Government sets a maximum retail price for cylinder LPG, which is per kilogram and is set for supply to residential customers.</a> Filling stations set their own LPG pump prices, and neither document gives a pump price.</div>
+<div class="lbl" style="margin-top:10px">Our LPG answers start from your own kilometres and your own vehicle, because that is what decides what a conversion saves you. We are an agency, not tied to one supplier or installer: we lay out the options that are affordable and viable for you, and you make an informed decision.</div></div>
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.gov.za/news/media-statements/minister-gwede-mantashe-announces-adjustment-fuel-prices-effective-2-1">Minister of Mineral and Petroleum Resources, statement of 1 Dec 2026</a> &middot; <a href="https://www.sars.gov.za/wp-content/uploads/2026/Legal-LSec-CE-TA-2026-85-R8156-GG-55680-Sch1-P5A-1-5a-188-Fuel-levy-relief-petrol-and-diesel-from-2-Dec-2026-to-5-Jan-2027-6-November-2026.pdf">SARS gazette on fuel levy relief, 2 Dec 2026 to 5 Jan 2027</a> &middot; <a href="https://www.dmpr.gov.za/Services/Petroleum-Resources/Fuel-Prices">DMPR fuel prices</a> &middot; <a href="https://awsgroup.co.za/data/L.P.G.pdf">Afrox LPG handbook (density of liquid LPG)</a></p>
+</section>
+<section>
+  <h2>What it means for you</h2>
+  <p class="body">When most of your fuel comes from abroad, your pump price follows ships, wars and the rand. Tabletop Conversions looks at alternative ways to use or convert the vehicle you already have, for individuals and for small, medium and big fleet owners. Send a DM, your WhatsApp number or your email address and we can have a discussion with you.</p>
+  <p style="margin:14px 0"><a class="nav-cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through.">WhatsApp Eugene Mitchell</a></p>
+</section>
+</main>
+<footer><div class="wrap">Tabletop Conversions fuel tracker, 1 December 2026.<p style="margin:8px 0 0;">Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa</p><p style="margin-top:14px;font-size:.75rem;"><a href='/'>Home</a> · <a href='/board'>Live board</a> · <a href='/fuel-tracker'>Fuel tracker</a> · <a href='/tracker'>Monthly data</a> · <a href='/economy'>Economy</a> · <a href='/data-centres'>Data centres &amp; electricity</a><br><a href="https://tabletopenterprises.co.za">A division of Tabletop Enterprises (Pty) Ltd - group website</a></p><p style="margin-top:10px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;">Email <a href="mailto:info@tabletopconversions.co.za" style="color:var(--gold);">info@tabletopconversions.co.za</a></p></div></footer>
+</body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
+</body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
