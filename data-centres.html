@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data centres &amp; electricity - Tabletop Conversions</title>
+<style>
+:root{--indigo:#0B1325;--disc:#1B2745;--celadon:#A9CDBE;--gold:#F2B53A;--coral:#FF6B5B;--ice:#E9F2ED;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--indigo);color:var(--ice);line-height:1.6;}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+.sans{font-family:Verdana,Geneva,sans-serif;}
+a{color:var(--gold);}
+header{position:sticky;top:0;background:rgba(11,19,37,.96);border-bottom:1px solid var(--disc);padding:14px 0;z-index:50;}
+header .wrap{display:flex;justify-content:space-between;align-items:center;}
+.brand{font-family:Verdana,Geneva,sans-serif;font-weight:bold;font-size:1.05rem;color:var(--gold);}
+.brand small{display:block;color:var(--celadon);font-weight:normal;font-size:.7rem;}
+.nav-cta{border:2px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;transition:background .2s,color .2s;}
+.nav-cta:hover{background:var(--gold);color:var(--indigo);}
+h1{font-size:2rem;color:var(--ice);}
+h1 span{color:var(--gold);}
+h2{font-size:1.35rem;color:var(--gold);margin:0 0 14px;}
+section{padding:34px 0;border-bottom:1px solid var(--disc);}
+.body{font-size:1rem;color:var(--ice);}
+.note{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);line-height:1.5;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}
+th{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;color:var(--celadon);text-align:left;padding:8px 10px;border-bottom:2px solid var(--gold);}
+td{padding:10px;border-bottom:1px solid var(--disc);vertical-align:top;font-size:.92rem;}
+td b{color:var(--gold);}
+.caveat{border-left:3px solid var(--coral);background:var(--disc);padding:14px 18px;margin:16px 0;}
+.caveat p{margin:0;}
+.src{display:block;margin:6px 0;font-size:.9rem;}
+footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
+footer strong{color:var(--gold);}
+.sitenav{display:flex;flex-wrap:wrap;gap:8px;row-gap:8px;align-items:center;margin-top:10px;}
+.sitenav a{flex:0 0 auto;white-space:nowrap;max-width:100%;box-sizing:border-box;font-family:Verdana,Geneva,sans-serif;font-size:.72rem;line-height:1.25;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
+.sitenav a:hover{color:#F2B53A;border-color:#F2B53A;}
+.sitenav a.here{color:#0B1325;background:#F2B53A;border-color:#F2B53A;font-weight:bold;}@media(max-width:430px){.sitenav{gap:6px;row-gap:6px;}.sitenav a{font-size:.68rem;padding:6px 11px;}
+@media(max-width:700px){
+ .stack tr:first-child{display:none;}
+ .stack tr{display:block;border-bottom:1px solid var(--disc);padding:12px 0;}
+ .stack td{display:block;border:none;padding:3px 0;font-size:.92rem;}
+ .stack td::before{content:attr(data-label);display:block;font-family:Verdana,Geneva,sans-serif;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--celadon);margin-bottom:2px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;width:100%;">
+    <div class="brand">Tabletop Conversions<small>Drive past the fuel price.</small></div>
+    <a class="nav-cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through.">WhatsApp us</a>
+  </div>
+<nav class="sitenav" aria-label="Site pages"><a href='/'>Home</a><a href='/board'>Live board</a><a href='/fuel-tracker'>Fuel tracker</a><a href='/tracker'>Monthly data</a><a href='/economy'>Economy</a><a class='here' href='/data-centres'>Data centres &amp; electricity</a></nav>
+</header>
+
+<main class="wrap">
+<section>
+  <h1>Data centres <span>&amp;</span> electricity</h1>
+  <p class="body">What official sources and the operators themselves say about South Africa's data centres and the power behind them. Every figure below names its publisher, the date of the document, and links to that document. Checked <b>16 December 2026 (SAST)</b>. This page is not live data-centre usage and does not track consumption in real time.</p>
+  <p class="note">Metered national usage total: not found / not disclosed. Any single facility's electricity bill: not found / not disclosed.</p>
+</section>
+
+<section>
+  <h2>How many data centres are there?</h2>
+  <table class="stack">
+    <tr><th>Count</th><th>Source and date</th><th>What it does not show</th></tr>
+    <tr><td data-label="Count"><b>55</b> already built</td><td data-label="Source and date">South African Government, <a href="https://www.gov.za/news/sona-numbers-2026">SoNA-in-Numbers 2026</a>, published for the State of the Nation Address of 12 February 2026. The line reads "55 - data centres already built as part of the country's digital infrastructure".</td><td data-label="What it does not show">No method is published. The same page separately records "more than R50 billion" of investment in digital infrastructure expected over the next three years, a broader figure and not a data-centre-only budget or reported spend.</td></tr>
+    <tr><td data-label="Count"><b>63</b> operating, desktop estimate</td><td data-label="Source and date">Parliament of South Africa, <a href="https://www.parliament.gov.za/storage/app/media/Docs/exe_rq_na/01pv5mf2gsltbgkxp5z5dzsd7nt4oy4yvj.pdf">Question 4633, for written reply</a>, published in the internal question paper of 21 August 2026 and answered by the Minister of Water and Sanitation. It says desktop assessments put 63 data centres in operation: Johannesburg 36, Cape Town 13, Durban 7, Pretoria 4, and one each in Bloemfontein, East London and Gqeberha, up from 57 identified in March 2025.</td><td data-label="What it does not show">No count method and no named inventory are published. It is a department's desktop assessment, not a national census, and the reply date is not printed on the document.</td></tr>
+  </table>
+  <div class="caveat"><p><b>Unreconciled counts.</b> The two official counts do not match, and neither source supplies a public named inventory or a definition of what qualifies as a data centre. 63 is the latest explicit official estimate, but it is not a reconciled national census. Do not average 55 and 63 or present them as a verified range.</p></div>
+</section>
+
+<section>
+  <h2>Project pipeline</h2>
+  <p class="body">Primary operator or municipal statements about specific projects. Capacity is not the same as actual energy use or a national total.</p>
+  <table class="stack">
+    <tr><th>Project</th><th>Publicly stated status and capacity</th><th>What the number does not show</th></tr>
+    <tr><td data-label="Project">Teraco JB7, Isando</td><td data-label="Publicly stated status and capacity">Construction commenced November 2024 on a facility with 40 MW of critical power load, serviced by 68 MVA of utility power supply, funded by a new R8 billion syndicated loan, and "currently scheduled for completion in 2026". (Teraco, <a href="https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/">announcement of 13 November 2024</a>.)</td><td data-label="What the number does not show">68 MVA is utility supply, not 68 MW of measured use, and 40 MW is critical IT load, not the facility's actual meter draw. The 2026 completion date is the 2024 announcement's own wording; no later confirmation was found.</td></tr>
+    <tr><td data-label="Project">Teraco CT1 expansion, Cape Town</td><td data-label="Publicly stated status and capacity">CT1 has 3 MW of critical IT load today, expanded by a further 2 MW of data halls, with construction expected to be completed in early 2027. (Teraco, <a href="https://www.teraco.co.za/news/teraco-announces-ct1-data-centre-expansion-in-rondebosch-cape-town/">12 November 2025</a>.)</td><td data-label="What the number does not show">Planned capacity is not actual energy use.</td></tr>
+    <tr><td data-label="Project">Teraco CT2, Cape Town</td><td data-label="Publicly stated status and capacity">Completed expansion brought CT2 to 50 MW of critical IT load, adding 32 MW across eight new data halls, in a facility serviced by 90 MW of utility power. (Teraco, <a href="https://www.teraco.co.za/news/teraco-completes-ct2-data-centre-expansion/">10 November 2025</a>.)</td><td data-label="What the number does not show">Operator-reported capacity, not metered annual consumption.</td></tr>
+    <tr><td data-label="Project">Teraco JB4, Ekurhuleni</td><td data-label="Publicly stated status and capacity">A 30 MW addition brought JB4 to 50 MW of critical IT load, in a building serviced by 80 MW of utility power supply. (Teraco, <a href="https://www.teraco.co.za/news/teraco-completes-significant-jb4-hyperscale-data-centre-expansion-incorporating-new-sustainability-designs/">12 August 2025</a>.)</td><td data-label="What the number does not show">Operator-reported capacity, not metered annual consumption.</td></tr>
+    <tr><td data-label="Project">Teraco platform total</td><td data-label="Publicly stated status and capacity">191 MW of critical power load capacity across its campuses, from Teraco's <a href="https://www.teraco.co.za/news/teraco-announces-ct1-data-centre-expansion-in-rondebosch-cape-town/">CT1 announcement of 12 November 2025</a>. Teraco's own totals move with each announcement: 189 MW in its <a href="https://www.teraco.co.za/news/teraco-completes-significant-jb4-hyperscale-data-centre-expansion-incorporating-new-sustainability-designs/">JB4 release of 12 August 2025</a>, and 228 MW in its <a href="https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/">JB7 release of 13 November 2024</a>, which counts JB7 once built.</td><td data-label="What the number does not show">A single provider's announced capacity, not all South African data centres, and not the amount actually drawn from the grid. The total only means something with the date beside it.</td></tr>
+    <tr><td data-label="Project">eThekwini Korean AI data-centre engagement</td><td data-label="Publicly stated status and capacity">Full Council authorised a memorandum of agreement to explore feasibility only. The municipality states that the approval carries no infrastructure commitment, subsidy, incentive or financial contribution, and that any development would still need the full set of legislative and regulatory approvals. MW, cost and timeline: not disclosed. (eThekwini Municipality, <a href="https://www.durban.gov.za/press-statement/Clarity+On+Proposed+Korean+AI+Data+Centre+Engagement">press statement on the proposed engagement</a>; the page carries a 03/04/2026 date whose day and month order is ambiguous.)</td><td data-label="What the number does not show">Exploratory stage only. Nothing is approved and no electricity demand or supply plan is published.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Capacity vs metered energy</h2>
+  <table class="stack">
+    <tr><th>Point</th><th>Detail</th></tr>
+    <tr><td data-label="Point">No official national usage total</td><td data-label="Detail">No public official national total for metered data-centre electricity consumption, and no named facility's public electricity bill, was found in the sources reviewed. Marked: not found / not disclosed.</td></tr>
+    <tr><td data-label="Point">What the 2024 policy says</td><td data-label="Detail">The <a href="https://www.gov.za/sites/default/files/gcis_document/202406/50741gen2533.pdf">National Data and Cloud Policy</a> (Government Gazette 50741, 31 May 2024) says data centres rely significantly on energy supply and on cooling systems that need water, and calls for backup and self-provisioning. It gives no national kWh figure. A policy statement, not a measurement.</td></tr>
+    <tr><td data-label="Point">An illustration, not a reading</td><td data-label="Detail">A 40 MW continuous critical IT load would equal 350.4 GWh of IT energy over a full year at 100% load. That is our arithmetic on <a href="https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/">Teraco's stated 40 MW at JB7</a>, not a Teraco forecast and not a national total. Actual metered use depends on load, hours, cooling and other facility overhead.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Grid headroom (dated)</h2>
+  <table class="stack">
+    <tr><th>Figure</th><th>Source and date</th></tr>
+    <tr><td data-label="Figure">about 4 274 MW above then-current demand, 20 November 2026; the same update reports load reduction still affecting 102 551 customers</td><td data-label="Source and date">Eskom, <a href="https://www.eskom.co.za/eskom-power-system-further-strengthens-as-eaf-reaches-68-13-and-reinforces-el-nino-resilience-as-load-reduction-continues-decline/">power system update of 20 November 2026</a></td></tr>
+    <tr><td data-label="Figure">an estimated surplus of 2 GW to 3 GW over the next few years; the average excess can reach up to 5 GW at low-demand times of year</td><td data-label="Source and date">Minister of Electricity and Energy, written reply signed 6 November 2026, as published by <a href="https://pmg.org.za/committee-question/41688/">Parliamentary Monitoring Group (NW5189)</a></td></tr>
+  </table>
+  <div class="caveat"><p><b>Headroom is not stored electricity.</b> These are MW of capacity or headroom at stated times, or a dated estimate. They are not MWh or GWh of stored energy and not a promise of cheaper household power.</p></div>
+</section>
+
+<section>
+  <h2>Tariff context</h2>
+  <table class="stack">
+    <tr><th>Point</th><th>Detail</th></tr>
+    <tr><td data-label="Point">2026/27 NERSA increases</td><td data-label="Detail">Average tariff increases of 8.76% for Eskom direct customers from 1 April 2026 and 9.01% for municipal customers from 1 July 2026, for the 2026/27 tariff year. (NERSA, <a href="https://www.nersa.org.za/files/files/2026/03/MediaStatement-NERSAapprovesEskomRetailTariffsandStructuralAdjustmentapplicationfor2026-27.pdf">media statement of 10 March 2026</a>.)</td></tr>
+    <tr><td data-label="Point">What a large facility pays</td><td data-label="Detail">Eskom's Megaflex tariff varies by time of use, voltage and transmission zone, with separate capacity, demand, network and service charges. Large facilities may also have different supply or wheeling arrangements. A single rand cost cannot be inferred from a capacity number. (Eskom, <a href="https://www.eskom.co.za/distribution/wp-content/uploads/2026/03/20260226-Schedule-of-standard-prices-for-01-April-2026-Public-1.pdf">schedule of standard prices from 1 April 2026</a>.)</td></tr>
+    <tr><td data-label="Point">Household connection is not affordability</td><td data-label="Detail">Access to mains electricity rose from 76.7% in 2002 to 90.2% in 2024, a connection measure and not a measure of affordability or reliable supply. The tariff increases are not proof that data centres caused household prices. (Stats SA, <a href="https://www.gov.za/news/media-statements/statssa-releases-general-household-survey-2024-27-may-2025">General Household Survey 2024 media statement, 27 May 2025</a>.)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Documents behind this page</h2>
+  <span class="src">1. SoNA-in-Numbers 2026, South African Government, published for the State of the Nation Address of 12 February 2026 - <a href="https://www.gov.za/news/sona-numbers-2026">www.gov.za/news/sona-numbers-2026</a></span>
+  <span class="src">2. Question 4633 for written reply, Parliament of South Africa, published 21 August 2026 - <a href="https://www.parliament.gov.za/storage/app/media/Docs/exe_rq_na/01pv5mf2gsltbgkxp5z5dzsd7nt4oy4yvj.pdf">parliament.gov.za (PDF)</a></span>
+  <span class="src">3. Teraco, announcement of JB7 and the R8 billion syndicated loan, 13 November 2024 - <a href="https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/">teraco.co.za</a></span>
+  <span class="src">4. Teraco, CT1 expansion in Rondebosch, 12 November 2025 - <a href="https://www.teraco.co.za/news/teraco-announces-ct1-data-centre-expansion-in-rondebosch-cape-town/">teraco.co.za</a></span>
+  <span class="src">5. Teraco, completion of the CT2 expansion, 10 November 2025 - <a href="https://www.teraco.co.za/news/teraco-completes-ct2-data-centre-expansion/">teraco.co.za</a></span>
+  <span class="src">6. Teraco, completion of the JB4 expansion, 12 August 2025 - <a href="https://www.teraco.co.za/news/teraco-completes-significant-jb4-hyperscale-data-centre-expansion-incorporating-new-sustainability-designs/">teraco.co.za</a></span>
+  <span class="src">7. eThekwini Municipality, press statement on the proposed Korean AI data-centre engagement - <a href="https://www.durban.gov.za/press-statement/Clarity+On+Proposed+Korean+AI+Data+Centre+Engagement">durban.gov.za</a></span>
+  <span class="src">8. National Data and Cloud Policy, Government Gazette 50741, 31 May 2024 - <a href="https://www.gov.za/sites/default/files/gcis_document/202406/50741gen2533.pdf">gov.za (PDF)</a></span>
+  <span class="src">9. Eskom, power system update, 20 November 2026 - <a href="https://www.eskom.co.za/eskom-power-system-further-strengthens-as-eaf-reaches-68-13-and-reinforces-el-nino-resilience-as-load-reduction-continues-decline/">eskom.co.za</a></span>
+  <span class="src">10. Minister of Electricity and Energy, written reply signed 6 November 2026 (NW5189), published by the Parliamentary Monitoring Group - <a href="https://pmg.org.za/committee-question/41688/">pmg.org.za</a></span>
+  <span class="src">11. NERSA, media statement on the 2026/27 Eskom retail tariffs, 10 March 2026 - <a href="https://www.nersa.org.za/files/files/2026/03/MediaStatement-NERSAapprovesEskomRetailTariffsandStructuralAdjustmentapplicationfor2026-27.pdf">nersa.org.za (PDF)</a></span>
+  <span class="src">12. Eskom, schedule of standard prices from 1 April 2026 - <a href="https://www.eskom.co.za/distribution/wp-content/uploads/2026/03/20260226-Schedule-of-standard-prices-for-01-April-2026-Public-1.pdf">eskom.co.za (PDF)</a></span>
+  <span class="src">13. Stats SA, General Household Survey 2024 media statement, 27 May 2025 - <a href="https://www.gov.za/news/media-statements/statssa-releases-general-household-survey-2024-27-may-2025">gov.za</a></span>
+  <p class="note">One row that was on the earlier draft has come off: a claim about how many homes a small data-centre load could power. No public document carrying that claim could be found, so it could not be linked, so it is not on the page.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Tabletop Conversions</strong><br>Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa
+    <p style="margin-top:14px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;"><a href='/'>Home</a> &middot; <a href='/board'>Live board</a> &middot; <a href='/fuel-tracker'>Fuel tracker</a> &middot; <a href='/tracker'>Monthly data</a> &middot; <a href='/economy'>Economy</a> &middot; <a href='/data-centres'>Data centres &amp; electricity</a> &middot; <br><a href="https://tabletopenterprises.co.za">A division of Tabletop Enterprises (Pty) Ltd - group website</a></p>
+  <p style="margin-top:10px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;">Email <a href="mailto:info@tabletopconversions.co.za" style="color:var(--gold);">info@tabletopconversions.co.za</a></p></div>
+</footer>
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
