@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Economy indicators - Tabletop Conversions</title>
+<style>
+:root{--indigo:#0B1325;--disc:#1B2745;--celadon:#A9CDBE;--gold:#F2B53A;--coral:#FF6B5B;--ice:#E9F2ED;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--indigo);color:var(--ice);line-height:1.6;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+a{color:var(--gold);}
+header{position:sticky;top:0;background:rgba(11,19,37,.96);border-bottom:1px solid var(--disc);padding:14px 0;z-index:50;}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;}
+.brand{font-family:Verdana,Geneva,sans-serif;font-weight:bold;font-size:1.05rem;color:var(--gold);}
+.brand small{display:block;color:var(--celadon);font-weight:normal;font-size:.7rem;}
+.nav-cta{border:2px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;}
+.nav-cta:hover{background:var(--gold);color:var(--indigo);}
+h1{font-size:2rem;color:var(--ice);}
+h1 span{color:var(--gold);}
+h2{font-size:1.35rem;color:var(--gold);margin:0 0 14px;}
+section{padding:34px 0;border-bottom:1px solid var(--disc);}
+.body{font-size:1rem;color:var(--ice);}
+.note{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);line-height:1.5;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}
+th{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;color:var(--celadon);text-align:left;padding:8px 10px;border-bottom:2px solid var(--gold);}
+td{padding:10px;border-bottom:1px solid var(--disc);vertical-align:top;font-size:.92rem;}
+td b{color:var(--gold);}
+.caveat{border-left:3px solid var(--coral);background:var(--disc);padding:14px 18px;margin:16px 0;}
+.caveat p{margin:0;}
+footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
+footer strong{color:var(--gold);}
+/* tracker */
+.months{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+.mbtn{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;background:var(--disc);color:var(--ice);border:1px solid var(--celadon);border-radius:20px;padding:7px 14px;cursor:pointer;}
+.mbtn:hover{border-color:var(--gold);}
+.mbtn.active{background:var(--gold);color:var(--indigo);border-color:var(--gold);font-weight:bold;}
+.mbtn .gapdot{color:var(--coral);}
+.yr{font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--celadon);margin:14px 0 4px;width:100%;}
+.val{font-size:1.05rem;color:var(--gold);font-weight:bold;white-space:nowrap;}
+.src-link{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;}
+.gapval{color:var(--coral);font-weight:bold;}
+.pendval{color:var(--celadon);font-style:italic;}
+.banner{background:var(--disc);border:1px solid var(--coral);border-radius:8px;padding:12px 18px;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--coral);margin-bottom:20px;}
+
+.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;flex-basis:100%;}
+.sitenav a{font-family:Verdana,Geneva,sans-serif;font-size:.72rem;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
+.sitenav a:hover{color:#F2B53A;border-color:#F2B53A;}
+.sitenav a.here{color:#0B1325;background:#F2B53A;border-color:#F2B53A;font-weight:bold;}
+.ind{background:#F4ECDD;color:#17120C;border:0;border-top:6px solid #17120C;border-radius:6px;padding:20px 20px 18px;margin:20px 0;font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif;}
+.ind h3{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:1.35rem;font-weight:800;color:#17120C;margin:0;letter-spacing:.01em;}
+.ind .sub{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6E6354;margin:2px 0 10px;}
+.ind .big{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:2.7rem;font-weight:800;line-height:1.05;color:#17120C;}
+.ind .big small{display:block;font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:600;color:#6E6354;margin-top:4px;}
+.verdict{display:inline-block;font-family:Inter,Arial,sans-serif;font-size:1rem;font-weight:800;margin:10px 0 4px;padding:0;background:none!important;border-radius:0;}
+.v-bad{color:#C8322B;}
+.v-flat{color:#A86A00;}
+.ind dl{margin-top:8px;}
+.ind dt{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.78rem;font-weight:800;color:#17120C;text-transform:uppercase;letter-spacing:.03em;margin-top:16px;}
+.ind dd{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:1.28rem;line-height:1.38;font-weight:700;color:#17120C;margin-top:3px;}
+.ind dd b{font-weight:800;}
+.ind .note{color:#6E6354;border-top:2px solid #17120C;padding-top:10px;margin-top:18px!important;font-family:Inter,Arial,sans-serif;font-size:.74rem;}
+.ind .note a{color:#17120C;}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Tabletop Conversions<small>Drive past the fuel price.</small></div>
+  <a class="nav-cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through.">WhatsApp us</a><nav class="sitenav" aria-label="Site pages"><a href='/'>Home</a><a href='/board'>Live board</a><a href='/fuel-tracker'>Fuel tracker</a><a href='/tracker'>Monthly data</a><a class='here' href='/economy'>Economy</a><a href='/data-centres'>Data centres &amp; electricity</a></nav></div></header>
+
+<main class="wrap">
+
+<section>
+  <h1>The economy, <span>in plain words</span></h1>
+  <p class="body">Five numbers tell you which way the country is heading. Each one below says what it is, how to read the scale, whether it is a good number, whether it moved up or down, and what it means for the country this month. Every figure carries its publisher, the date of the document and a link to that document. Where a number could not be traced to a document, it is not on this page.</p>
+  <p class="note" style="margin-top:10px">Checked 16 December 2026. This page is refreshed each month when the new figures come out. The consumer price figures are the November 2026 release of 15 December; the next is due 20 January 2027.</p>
+</section>
+
+<section>
+<div class="ind">
+  <h3>PMI</h3><div class="sub">Purchasing Managers' Index, Absa, for factories</div>
+  <div class="big">46.6 <small>November 2026</small></div>
+  <span class="verdict v-bad">Going backwards</span>
+  <dl>
+  <dt>What it is</dt><dd>A monthly survey of factory buyers. They are asked whether orders, production and jobs went up or down compared with the month before.</dd>
+  <dt>The scale</dt><dd>0 to 100. <b>50 is the line.</b> Above 50 means factories are growing. Below 50 means they are shrinking. Lower is worse.</dd>
+  <dt>Is this normal?</dt><dd>Not a good one. It has sat below 50 for most of the year and this is the lowest since August. The fall is in demand rather than in the headline alone: business activity dropped from 48.6 to 39.1 and new sales orders from 46.8 to 38.2. Supplier deliveries lengthened to 64.7, which in a weak month usually means suppliers are battling, not that demand is strong.</dd>
+  <dt>Up or down</dt><dd><b>Down</b> 3.0 points, from 49.6 in October.</dd>
+  <dt>What it means for the country this month</dt><dd>Factories are shrinking. Less is being made and sold.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Source: <a href="https://www.ber.ac.za/Documents/Download/0af85113-2332-4719-8ef8-1b295ea44db0">Absa Purchasing Managers' Index, November 2026</a>, published by the Bureau for Economic Research, 1 December 2026.</p>
+</div>
+<div class="ind">
+  <h3>CPI</h3><div class="sub">Consumer Price Index, Stats SA: inflation</div>
+  <div class="big">5.4% <small>November 2026, compared with a year ago</small></div>
+  <span class="verdict v-bad">Money buys less</span>
+  <dl>
+  <dt>What it is</dt><dd>How much more the things households buy cost now than a year ago. Food, transport, rent and so on.</dd>
+  <dt>The scale</dt><dd>Shown as a percentage. 0% means prices have not moved. Higher means money buys less. <b>Lower is better</b>, as long as it stays above zero.</dd>
+  <dt>Is this normal?</dt><dd>The Reserve Bank's inflation target is 3% with a band of one percentage point either side, so 2% to 4% (<a href="https://www.resbank.co.za/en/home/what-we-do/monetary-policy">SARB</a>). At 5.4% it is above the band. It is the highest since February 2024, when it was 5.6%, and it has risen for four months in a row. Transport prices are up 15.6% on a year ago and added 2.1 percentage points of the 5.4%; housing and utilities added 1.3.</dd>
+  <dt>Up or down</dt><dd><b>Up</b> from 5.2% in October. Prices rose 0.1% between the two months.</dd>
+  <dt>What it means for the country this month</dt><dd>Money buys less than it did. Fuel and transport are the main reason.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Source: <a href="https://www.statssa.gov.za/publications/P0141/P0141November2026.pdf">Consumer Price Index, November 2026 (P0141)</a>, Statistics South Africa, released 15 December 2026. Inflation target: <a href="https://www.resbank.co.za/en/home/what-we-do/monetary-policy">South African Reserve Bank, monetary policy</a>.</p>
+</div>
+<div class="ind">
+  <h3>Food inflation</h3><div class="sub">Food and non-alcoholic drinks, Stats SA (part of CPI)</div>
+  <div class="big">1.3% <small>November 2026, compared with a year ago</small></div>
+  <span class="verdict v-flat">Food is the cheap part</span>
+  <dl>
+  <dt>What it is</dt><dd>How much more food and non-alcoholic drinks cost now than a year ago. It is one slice of the CPI inflation number above.</dd>
+  <dt>The scale</dt><dd>Shown as a percentage. 0% means food prices have not moved. Higher means your grocery money buys less. <b>Lower is better</b>, as long as it stays above zero.</dd>
+  <dt>Is this normal?</dt><dd>It is very low. It is well under the 5.4% headline and under the Reserve Bank's 3% target. It slowed from 1.4% in October. Inside the number: processed food is 0.3% cheaper than a year ago, unprocessed food is up 2.9%, cereal products are down 0.8%, meat has turned slightly negative at -0.1%, and fish and seafood is up 8.9%.</dd>
+  <dt>Up or down</dt><dd><b>Down</b>, from 1.4% in October (it was 1.2% in September).</dd>
+  <dt>What it means for the country this month</dt><dd>Food is the cheap part of the basket. Fuel and transport are what drive the 5.4%.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Source: <a href="https://www.statssa.gov.za/publications/P0141/P0141November2026.pdf">Consumer Price Index, November 2026 (P0141)</a>, Statistics South Africa, released 15 December 2026, tables A and E.</p>
+</div>
+<div class="ind">
+  <h3>Business confidence</h3><div class="sub">RMB/BER Business Confidence Index</div>
+  <div class="big">34 <small>fourth quarter 2026</small></div>
+  <span class="verdict v-bad">Firms are gloomy</span>
+  <dl>
+  <dt>What it is</dt><dd>A quarterly survey of businesses by RMB and the Bureau for Economic Research. It asks how satisfied they are with the conditions for running a business.</dd>
+  <dt>The scale</dt><dd>0 to 100. <b>50 is neutral.</b> Below 50 means more firms are unhappy than happy. Lower is worse.</dd>
+  <dt>Is this normal?</dt><dd>Low. It is the third quarterly decline in a row. The Bureau says weakness in consumer-facing sectors drove this one, with renewed cost pressures, political uncertainty and persistent operational challenges clouding the outlook for 2027.</dd>
+  <dt>Up or down</dt><dd><b>Down</b> four points, from 38.</dd>
+  <dt>What it means for the country this month</dt><dd>Firms are less likely to hire or expand, and the strain is coming from households cutting back.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Source: <a href="https://www.ber.ac.za/Documents/Info/rmbber-business-confidence-index-2026q4-press-release?doc=e2b15a39-f794-4fbe-89a0-85cdfccb7874">RMB/BER Business Confidence Index, 2026 fourth quarter</a>, Bureau for Economic Research, uploaded 2 December 2026.</p>
+</div>
+<div class="ind">
+  <h3>GDP</h3><div class="sub">Gross Domestic Product, Stats SA</div>
+  <div class="big">+0.4% <small>July to September 2026, compared with the previous quarter</small></div>
+  <span class="verdict v-flat">Nearly standing still</span>
+  <dl>
+  <dt>What it is</dt><dd>The total value of everything the country makes and sells in a quarter.</dd>
+  <dt>The scale</dt><dd>A percentage change on the previous quarter. <b>Above 0 is growth. Below 0 is shrinking.</b> Two shrinking quarters in a row is called a recession.</dd>
+  <dt>Is this normal?</dt><dd>A small number. It is growth, but only just, and it follows a fall. Finance, real estate and business services grew 1.1% and added 0.3 percentage points; manufacturing grew 1.0% and added 0.1; mining and quarrying fell 5.9% and took 0.4 of a point off.</dd>
+  <dt>Up or down</dt><dd><b>Up</b> from -0.1% in the second quarter.</dd>
+  <dt>What it means for the country this month</dt><dd>Out of shrinking, but nearly standing still.</dd>
+  </dl>
+  <p class="note" style="margin-top:12px">Source: <a href="https://www.statssa.gov.za/publications/P0441/Press%20statement%20-%20Q3%202026.pdf">Gross domestic product, third quarter 2026, press release</a>, Statistics South Africa, embargoed until 1 December 2026.</p>
+</div>
+
+<p class="note" style="margin-top:18px">Every figure above comes from the document linked beside it. Earlier versions of this page quoted press coverage of these releases; where the release itself was available, the page now links the release instead.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <strong>Tabletop Conversions</strong> - economy page, 16 December 2026. Every figure links to the document it comes from.
+  <p style="margin:8px 0 0;">Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa</p>
+<p style="margin-top:14px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;"><a href='/'>Home</a> · <a href='/board'>Live board</a> · <a href='/fuel-tracker'>Fuel tracker</a> · <a href='/tracker'>Monthly data</a> · <a href='/economy'>Economy</a> · <a href='/data-centres'>Data centres &amp; electricity</a><br><a href="https://tabletopenterprises.co.za">A division of Tabletop Enterprises (Pty) Ltd - group website</a></p><p style="margin-top:10px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;">Email <a href="mailto:info@tabletopconversions.co.za" style="color:var(--gold);">info@tabletopconversions.co.za</a></p></div></footer>
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5602ca02-177a-4515-8113-34e196dd7977" data-app-host="app.netlify.com" data-account-tier="free"></script>
