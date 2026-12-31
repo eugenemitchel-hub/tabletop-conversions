@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Convert the vehicle you have instead of buying new. LPG conversions in Cape Town, with the live fuel board, the monthly tracker and the data behind it.">
+<link rel="preload" as="image" href="hero-forecourt.webp">
 <title>Tabletop Conversions - Drive past the fuel price</title>
 <style>
 :root{--indigo:#0B1325;--disc:#1B2745;--celadon:#A9CDBE;--gold:#F2B53A;--coral:#FF6B5B;--ice:#E9F2ED;}
@@ -23,7 +25,7 @@ section{padding:54px 0;border-bottom:1px solid var(--disc);}
 .hook{font-size:1.35rem;color:var(--celadon);font-style:italic;line-height:1.5;}
 
 /* HERO (A-style) */
-.hero{position:relative;padding:56px 0 40px;background:radial-gradient(ellipse 700px 360px at 88% -10%, #1b2745 0%, var(--indigo) 70%);display:flex;gap:36px;align-items:center;overflow:hidden;}
+.hero{position:relative;padding:56px 0 44px;background:linear-gradient(90deg,#0B1325 0%,rgba(11,19,37,.95) 8%,rgba(11,19,37,.88) 42%,rgba(11,19,37,.6) 76%,rgba(11,19,37,.92) 94%,#0B1325 100%),url(hero-forecourt.webp) center 58%/cover no-repeat;display:flex;gap:36px;align-items:center;overflow:hidden;}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--celadon));}
 .photo-hero{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 0 42px rgba(242,181,58,.35);flex:none;}
 .hero-visual{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none;}
@@ -33,6 +35,11 @@ section{padding:54px 0;border-bottom:1px solid var(--disc);}
 .slogan-big{font-size:2rem;font-style:italic;color:var(--celadon);line-height:1.35;}
 .hero-line{font-size:1.25rem;color:var(--ice);margin-top:20px;line-height:1.5;}
 .hero-line em{color:var(--gold);font-style:normal;font-weight:bold;}
+.hero-eyebrow{font-family:Verdana,Geneva,sans-serif;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--celadon);margin-bottom:12px;line-height:1.9;}
+.hero-q{font-size:2.05rem;line-height:1.25;color:var(--ice);}
+.hero-qual{font-size:1.02rem;color:var(--celadon);margin-top:16px;line-height:1.6;}
+.hero-range{font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--ice);margin-top:12px;line-height:1.6;}
+.hero-range b{color:var(--gold);}
 .price-chip{display:inline-block;margin-top:16px;border:1px solid var(--gold);border-radius:8px;padding:10px 16px;font-family:Verdana,Geneva,sans-serif;font-size:.82rem;color:var(--ice);}
 .price-chip strong{color:var(--gold);}
 .cta-pill{display:inline-block;margin-top:20px;background:var(--gold);color:var(--indigo);padding:13px 30px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.9rem;font-weight:bold;box-shadow:0 4px 16px rgba(242,181,58,.4);transition:transform .15s;}
@@ -159,7 +166,7 @@ a.tick-src{color:inherit;text-decoration:underline dotted;text-underline-offset:
 footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
 footer strong{color:var(--gold);}
 .fineprint{margin-top:14px;font-size:.68rem;color:#8fa8a0;line-height:1.6;}
-@media(max-width:700px){.fuel-grid,.pay-grid,.letters{grid-template-columns:1fr;}.hero{flex-direction:column;text-align:center;}}
+@media(max-width:700px){.fuel-grid,.pay-grid,.letters{grid-template-columns:1fr;}.hero{flex-direction:column;text-align:center;background:linear-gradient(90deg,#0B1325 0%,rgba(11,19,37,.86) 14%,rgba(11,19,37,.86) 86%,#0B1325 100%),url(hero-forecourt.webp) center 60%/cover no-repeat;}.hero-q{font-size:1.6rem;}}
 
 .sitenav{display:flex;flex-wrap:wrap;gap:8px;row-gap:8px;align-items:center;margin-top:10px;}
 .sitenav a{flex:0 0 auto;white-space:nowrap;max-width:100%;box-sizing:border-box;font-family:Verdana,Geneva,sans-serif;font-size:.72rem;line-height:1.25;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
@@ -198,7 +205,10 @@ body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play
     </div>
     <div>
       <div class="kicker">Tabletop Conversions</div>
-      <div class="slogan-big">&ldquo;The cleanest vehicle is the one you don&rsquo;t build. Convert yours.&rdquo;</div>
+      <div class="hero-eyebrow">Taxi drivers &middot; Couriers &middot; Electricians &middot; Plumbers &middot; Service vans &middot; Working moms</div>
+      <h1 class="hero-q">Does your vehicle work for a living?</h1>
+      <p class="hero-qual">Drive more than 3,000&nbsp;km a month, about 100&nbsp;km a day? Then you&rsquo;re in the right place. Our conversions pay off with distance; if the vehicle mostly stands, they won&rsquo;t.</p>
+      <p class="hero-range"><b>Petrol, diesel and biofuel vehicles</b> - most of them, anyway; not full electric or hybrids. LPG is available now. CNG and biofuel are in development.</p>
       <p class="hero-line">You don&rsquo;t need a new vehicle to beat the petrol price. <em>Convert the vehicle you have.</em></p>
       <div class="price-chip">An LPG conversion costs <strong>R33,350 incl VAT</strong> (R29,000 excl VAT), cash* - every installation includes a <strong>certificate of compliance</strong> for your insurer.</div>
       <p class="price-note">R29,000 excluding VAT is the LPG conversion price quoted by the installer on 20 November 2026. R33,350 is that price plus 15% VAT.</p>
