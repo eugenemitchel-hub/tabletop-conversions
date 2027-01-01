@@ -166,6 +166,25 @@ a.tick-src{color:inherit;text-decoration:underline dotted;text-underline-offset:
 .contact-row{display:flex;gap:26px;align-items:center;margin-top:24px;flex-wrap:wrap;}
 .photo-slot img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--celadon);box-shadow:0 0 30px rgba(169,205,190,.3);}
 .soft-cta{display:inline-block;margin-top:26px;color:var(--gold);text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.9rem;border-bottom:1px solid var(--gold);padding-bottom:2px;}
+.signoff{background:#0B1325;border-top:6px solid var(--gold);padding:30px 0 34px;color:var(--ice);}
+.so-inner{display:flex;flex-direction:column;gap:18px;}
+.so-face{width:124px;height:124px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 3px var(--gold);}
+.so-eyebrow{margin:0 0 6px;font-family:Verdana,Geneva,sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.so-name{margin:0 0 12px;font-size:1.6rem;line-height:1.1;}
+.so-contact{list-style:none;margin:0 0 18px;padding:0;font-family:Verdana,Geneva,sans-serif;font-size:.86rem;line-height:1.5;}
+.so-contact li{display:flex;align-items:center;gap:8px;padding:3px 0;flex-wrap:wrap;}
+.so-contact a{color:var(--ice);text-decoration:none;}
+.so-flag{width:20px;height:13px;border-radius:2px;flex:none;}
+.so-tag{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);}
+.so-invite{margin:0 0 12px;font-size:1.05rem;line-height:1.35;max-width:34ch;}
+.so-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.so-opts a{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;padding:9px 13px;border-radius:6px;text-decoration:none;color:var(--ice);border:1px solid rgba(242,181,58,.55);background:rgba(255,255,255,.05);}
+@media(min-width:860px){
+ .so-inner{flex-direction:row;align-items:flex-start;gap:28px;}
+ .so-face{width:168px;height:168px;}
+ .so-name{font-size:2rem;}
+ .so-invite{font-size:1.15rem;max-width:40ch;}
+}
 footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
 footer strong{color:var(--gold);}
 .fineprint{margin-top:14px;font-size:.68rem;color:#8fa8a0;line-height:1.6;}
@@ -186,6 +205,11 @@ body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play
  .hero-logo-static{display:block;}
  .fx-motion-pause{display:none;}
 }
+.vehicle-types{margin:26px 0 0;padding:0;}
+.vehicle-types img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;}
+.vehicle-types figcaption{margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.76rem;line-height:1.5;color:#c9d6e2;max-width:62ch;}
+margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;line-height:1.5;color:var(--gold);max-width:46ch;}
+.pay-options a{color:var(--gold);text-decoration:underline;}
 .price-note{margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.72rem;line-height:1.45;color:#c9d6e2;max-width:46ch;}</style>
 </head>
 <body>
@@ -214,12 +238,16 @@ body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play
       <p class="hero-range"><b>Petrol, diesel and biofuel vehicles</b> - most of them, anyway; not full electric or hybrids. LPG is available now. CNG and biofuel are in development.</p>
       <p class="hero-line">You don&rsquo;t need a new vehicle to beat the petrol price. <em>Convert the vehicle you have.</em></p>
       <div class="price-chip">An LPG conversion costs <strong>R33&nbsp;350 incl VAT</strong> (R29&nbsp;000 excl VAT), cash* - every installation includes a <strong>certificate of compliance</strong> for your insurer.</div>
+      <p class="pay-options">Cash is not the only way to pay. Other payment options are available &ndash; <a href="https://wa.me/27656814478?text=Hello+Eugene%2C+what+other+payment+options+are+there+for+an+LPG+conversion%3F">WhatsApp us and ask about them</a>.</p>
       <p class="price-note">R29&nbsp;000 excluding VAT is the LPG conversion price quoted by the installer on 20 November 2026. R33&nbsp;350 is that price plus 15% VAT.</p>
       <br>
       <a class="cta-pill" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+about+an+LPG+conversion+for+my+vehicle.">Start on WhatsApp</a>
     </div>
   </div>
 </div>
+
+
+
 
 <!-- SNAPSHOT TICKER: to refresh or add a stat, edit the SNAPSHOT list in the page source (every entry needs a verified figure + publishing organisation + period), then rebuild. -->
 <section class="snapshot">
@@ -380,6 +408,24 @@ body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play
 
 </div>
 
+<aside class="signoff" aria-label="Sign-off and contact details">
+  <div class="wrap so-inner">
+    <img class="so-face" src="eugene-mitchell.webp" width="1080" height="1080" alt="Eugene Mitchell">
+    <div class="so-body">
+      <p class="so-eyebrow">Tabletop Conversions</p>
+      <p class="so-name">Eugene Mitchell</p>
+      <ul class="so-contact">
+        <li><svg class="so-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="9" fill="#DE3831"/><rect y="11" width="30" height="9" fill="#002395"/><path d="M0 0 L15 10 L0 20 Z" fill="#FFB612"/><path d="M0 2.4 L12.4 10 L0 17.6 Z" fill="#000"/><path d="M0 4.2 L10.2 10 L0 15.8" stroke="#007A4D" stroke-width="4.2" fill="none"/><rect x="10" y="7.9" width="20" height="4.2" fill="#007A4D"/></svg><a href="https://wa.me/27656814478">+27 65 681 4478</a><span class="so-tag">WhatsApp</span></li>
+        <li><a href="https://tabletopconversions.co.za">tabletopconversions.co.za</a></li>
+        <li><a href="mailto:info@tabletopconversions.co.za">info@tabletopconversions.co.za</a></li>
+        <li><a href="https://www.tiktok.com/@eugenemza">TikTok @eugenemza</a></li>
+        <li><a href="https://github.com/eugenemitchell-hub">github.com/eugenemitchell-hub</a></li>
+      </ul>
+      <p class="so-invite">Which part of Tabletop would you like to explore with our team?</p>
+      <div class="so-opts"><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+LekkeJ" target="_blank" rel="noopener noreferrer">LekkeJ</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+SHIX" target="_blank" rel="noopener noreferrer">SHIX</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+SecureXchange" target="_blank" rel="noopener noreferrer">SecureXchange</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+LPG+and+other+fuels" target="_blank" rel="noopener noreferrer">LPG and other fuels</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+Damp+treatment" target="_blank" rel="noopener noreferrer">Damp treatment</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+Cyber+security" target="_blank" rel="noopener noreferrer">Cyber security</a><a href="https://wa.me/27656814478?text=Hi+Eugene%2C+I%27m+enquiring+through+the+Tabletop+Conversions+website.+I%27m+interested+in%3A+Online+and+tech" target="_blank" rel="noopener noreferrer">Online and tech</a></div>
+    </div>
+  </div>
+</aside>
 <footer>
   <div class="wrap">
     <strong>Tabletop Conversions</strong><br>Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa
