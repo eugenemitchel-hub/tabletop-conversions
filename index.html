@@ -211,6 +211,13 @@ body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play
 margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;line-height:1.5;color:var(--gold);max-width:46ch;}
 .pay-options a{color:var(--gold);text-decoration:underline;}
 .price-note{margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.72rem;line-height:1.45;color:#c9d6e2;max-width:46ch;}</style>
+<style>
+.fleet-band{background:#0B1325;padding:34px 0 46px;}
+.fleet-panel{margin:0;border:3px solid #F2B53A;border-radius:20px;overflow:hidden;background:#0B1325;box-shadow:0 0 42px rgba(242,181,58,.18);}
+.fleet-panel img{display:block;width:100%;height:auto;}
+.fleet-panel figcaption{padding:15px 22px 17px;font-size:.88rem;line-height:1.5;color:#E9F2ED;background:#0B1325;border-top:1px solid rgba(242,181,58,.45);}
+@media(max-width:640px){.fleet-panel figcaption{padding:12px 16px 14px;font-size:.82rem;}.fleet-band{padding:26px 0 34px;}}
+</style>
 </head>
 <body>
 
@@ -248,6 +255,15 @@ margin:10px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;line-heig
 
 
 
+
+<section class="fleet-band">
+  <div class="wrap">
+    <figure class="fleet-panel">
+      <img src="vehicles-converted.webp" alt="The vehicle types Tabletop Conversions converts: passenger vehicles, bakkies and panel vans, light trucks and delivery vans.">
+      <figcaption>The vehicle types we convert: passenger vehicles, bakkies and panel vans, light trucks and delivery vans.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- SNAPSHOT TICKER: to refresh or add a stat, edit the SNAPSHOT list in the page source (every entry needs a verified figure + publishing organisation + period), then rebuild. -->
 <section class="snapshot">
