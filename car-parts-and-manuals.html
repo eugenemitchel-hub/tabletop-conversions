@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free official owner's manuals for South African vehicles, legal workshop information, part numbers and 3D-printable parts. We link to the official source; we do not host manuals.">
+<title>Vehicle parts and manuals - Tabletop Conversions</title>
+<style>
+:root{--indigo:#0B1325;--disc:#1B2745;--celadon:#A9CDBE;--gold:#F2B53A;--coral:#FF6B5B;--ice:#E9F2ED;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--indigo);color:var(--ice);line-height:1.6;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+a{color:var(--gold);}
+header{position:sticky;top:0;background:rgba(11,19,37,.96);border-bottom:1px solid var(--disc);padding:14px 0;z-index:50;}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;}
+.brand{font-family:Verdana,Geneva,sans-serif;font-weight:bold;font-size:1.05rem;color:var(--gold);}
+.brand small{display:block;color:var(--celadon);font-weight:normal;font-size:.7rem;}
+.nav-cta{border:2px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;}
+.nav-cta:hover{background:var(--gold);color:var(--indigo);}
+h1{font-size:2rem;color:var(--ice);}
+h1 span{color:var(--gold);}
+h2{font-size:1.35rem;color:var(--gold);margin:0 0 14px;}
+section{padding:34px 0;border-bottom:1px solid var(--disc);}
+.body{font-size:1rem;color:var(--ice);}
+.note{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);line-height:1.5;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}
+th{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;color:var(--celadon);text-align:left;padding:8px 10px;border-bottom:2px solid var(--gold);}
+td{padding:10px;border-bottom:1px solid var(--disc);vertical-align:top;font-size:.92rem;}
+td b{color:var(--gold);}
+.caveat{border-left:3px solid var(--coral);background:var(--disc);padding:14px 18px;margin:16px 0;}
+.caveat p{margin:0;}
+footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
+footer strong{color:var(--gold);}
+/* tracker */
+.months{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+.mbtn{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;background:var(--disc);color:var(--ice);border:1px solid var(--celadon);border-radius:20px;padding:7px 14px;cursor:pointer;}
+.mbtn:hover{border-color:var(--gold);}
+.mbtn.active{background:var(--gold);color:var(--indigo);border-color:var(--gold);font-weight:bold;}
+.mbtn .gapdot{color:var(--coral);}
+.yr{font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--celadon);margin:14px 0 4px;width:100%;}
+.val{font-size:1.05rem;color:var(--gold);font-weight:bold;white-space:nowrap;}
+.src-link{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;}
+.gapval{color:var(--coral);font-weight:bold;}
+.pendval{color:var(--celadon);font-style:italic;}
+.banner{background:var(--disc);border:1px solid var(--coral);border-radius:8px;padding:12px 18px;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--coral);margin-bottom:20px;}
+
+.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;flex-basis:100%;}
+.sitenav a{font-family:Verdana,Geneva,sans-serif;font-size:.72rem;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
+.sitenav a:hover{color:#F2B53A;border-color:#F2B53A;}
+.sitenav a.here{color:#0B1325;background:#F2B53A;border-color:#F2B53A;font-weight:bold;}
+.ind{background:#F4ECDD;color:#17120C;border:0;border-top:6px solid #17120C;border-radius:6px;padding:20px 20px 18px;margin:20px 0;font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif;}
+.ind h3{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:1.35rem;font-weight:800;color:#17120C;margin:0;letter-spacing:.01em;}
+.ind .sub{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6E6354;margin:2px 0 10px;}
+.ind .big{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:2.7rem;font-weight:800;line-height:1.05;color:#17120C;}
+.ind .big small{display:block;font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:600;color:#6E6354;margin-top:4px;}
+.verdict{display:inline-block;font-family:Inter,Arial,sans-serif;font-size:1rem;font-weight:800;margin:10px 0 4px;padding:0;background:none!important;border-radius:0;}
+.v-bad{color:#C8322B;}
+.v-flat{color:#A86A00;}
+.ind dl{margin-top:8px;}
+.ind dt{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.78rem;font-weight:800;color:#17120C;text-transform:uppercase;letter-spacing:.03em;margin-top:16px;}
+.ind dd{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:1.28rem;line-height:1.38;font-weight:700;color:#17120C;margin-top:3px;}
+.ind dd b{font-weight:800;}
+.ind .note{color:#6E6354;border-top:2px solid #17120C;padding-top:10px;margin-top:18px!important;font-family:Inter,Arial,sans-serif;font-size:.74rem;}
+.ind .note a{color:#17120C;}
+
+ol,ul{margin:14px 0 0 22px;}
+li{margin:0 0 11px;font-size:.95rem;}
+.b{font-family:Verdana,Geneva,sans-serif;font-size:.68rem;border:1px solid var(--celadon);color:var(--celadon);border-radius:20px;padding:2px 9px;white-space:nowrap;display:inline-block;}
+.b.d{background:var(--gold);border-color:var(--gold);color:var(--indigo);font-weight:bold;}
+h3{font-size:1.05rem;color:var(--ice);margin:22px 0 8px;}
+.cta{display:inline-block;margin:16px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;border:2px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:30px;text-decoration:none;}
+.cta:hover{background:var(--gold);color:var(--indigo);}
+td a,th a{color:var(--gold);}
+@media(max-width:720px){
+  .sitenav{gap:6px;}
+  .sitenav a{font-size:.7rem;padding:5px 9px;}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;}
+  table.stack th{display:none;}
+  table.stack tr{padding:16px 0;border-bottom:1px solid var(--disc);}
+  table.stack td{border:0;padding:2px 0;font-size:.95rem;}
+  table.stack td:first-child{font-size:1.05rem;margin-bottom:2px;}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Tabletop Conversions<small>Drive past the fuel price.</small></div>
+  <nav class="sitenav" aria-label="Site pages"><a href='/'>Home</a><a href='/board'>Live board</a><a href='/fuel-tracker'>Fuel tracker</a><a href='/tracker'>Monthly data</a><a href='/economy'>Economy</a><a href='/data-centres'>Data centres &amp; electricity</a><a class='here' href='/car-parts-and-manuals'>Manuals &amp; parts</a><a href='/discontinued-parts'>Discontinued parts</a></nav>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h1>Vehicle parts and <span>manuals</span></h1>
+  <p class="body">Free, legal places to find your owner's manual, workshop information, part numbers and 3D-printable parts in South Africa. We link to the official source where one exists. We do not host copyrighted manuals, and we do not copy out of the trade catalogues. Every link below was checked on 1 January 2027.</p>
+  <p class="note" style="margin-top:10px">If a link is broken, tell us: <a href="mailto:info@tabletopconversions.co.za">info@tabletopconversions.co.za</a>.</p>
+</section>
+
+<section>
+  <h2>Which make do you drive?</h2>
+  <p class="body">Eleven makes cover most of the working vehicles on South African roads. Two publish a manual you can download in one tap. Five put it behind a model or VIN selector. Four send you to the dealer, and for those the honest answer is the dealer's telephone number, which is on the row.</p>
+  <table class="stack">
+    <tr><th>Make</th><th>What is there</th><th>How you get it</th><th>Official page</th></tr>
+    <tr><td><b>Nissan</b></td><td>Owner's manuals for the Micra, Almera, Magnite, Qashqai, X-Trail, Patrol, Navara, NP200, NP300, NV350 Impendulo and more</td><td><span class="b d">Direct PDF</span> no VIN</td><td><a href="https://www.nissan.co.za/owners/user-manuals.html" target="_blank" rel="noopener">nissan.co.za</a></td></tr>
+    <tr><td><b>Isuzu</b></td><td>D-Max Gen 6 and Gen 7, MU-X, N-Series VL diesel <i>and the N-Series VL CNG</i>, N-Series VK, F-Series 700P and VR, FX-Series</td><td><span class="b d">Direct PDF</span> no VIN</td><td><a href="https://www.isuzu.co.za/complete-care/owners-manual" target="_blank" rel="noopener">isuzu.co.za</a></td></tr>
+    <tr><td><b>Ford</b></td><td>Owner's manuals, warranties and quick guides, back to 2008, including the Bantam</td><td><span class="b">Year and model</span> no login</td><td><a href="https://www.ford.co.za/support/owner-manuals" target="_blank" rel="noopener">ford.co.za</a></td></tr>
+    <tr><td><b>Toyota</b></td><td>Full manual, quick guide and multimedia manual by model; first-responder manuals too</td><td><span class="b">Model page</span> some ask for a VIN</td><td><a href="https://www.toyota.co.za/owners" target="_blank" rel="noopener">toyota.co.za</a></td></tr>
+    <tr><td><b>Volkswagen</b></td><td>Owner Manual tool; erWin for paid workshop data</td><td><span class="b">VIN required</span></td><td><a href="https://www.vw.co.za/en/owners.html" target="_blank" rel="noopener">vw.co.za</a></td></tr>
+    <tr><td><b>Mercedes-Benz</b></td><td>Online owner's manuals by model</td><td><span class="b">Model selector</span></td><td><a href="https://www.mercedes-benz.co.za/passengercars/services/manuals.html" target="_blank" rel="noopener">mercedes-benz.co.za</a></td></tr>
+    <tr><td><b>Mahindra</b></td><td>SA owners page is WhatsApp support on 012 661 3161. The global Vault has HTML manuals for the Thar, XUV700, XUV300, Scorpio and Bolero</td><td><span class="b">Model selector</span> India market, check SA spec</td><td><a href="https://www.mahindra.co.za/owners" target="_blank" rel="noopener">mahindra.co.za</a> · <a href="https://mvault.mahindra.com/owners_manual" target="_blank" rel="noopener">Vault</a></td></tr>
+    <tr><td><b>Hyundai</b></td><td>Service passport, warranty and service information. No public owner's-manual library found on the SA site</td><td><span class="b">Dealer</span> customer care 010 248 8085</td><td><a href="https://www.hyundai.co.za/owner-services" target="_blank" rel="noopener">hyundai.co.za</a></td></tr>
+    <tr><td><b>Kia</b></td><td>No SA manual library found. Kia's global PDFs exist and some carry a "for South Africa" page</td><td><span class="b">Dealer</span> customer care 010 595 3228</td><td><a href="https://www.kia.com/za/owners/manual.html" target="_blank" rel="noopener">kia.com/za</a></td></tr>
+    <tr><td><b>Suzuki</b></td><td>Owners guide, recall check by VIN, roadside assistance. No public manual library found</td><td><span class="b">Dealer</span></td><td><a href="https://www.suzukiauto.co.za/owners" target="_blank" rel="noopener">suzukiauto.co.za</a></td></tr>
+    <tr><td><b>GWM and Haval</b></td><td>GWM Care owners page. No manual library link found; haval.co.za redirects to the GWM site</td><td><span class="b">Dealer</span></td><td><a href="https://gwm.co.za/owners" target="_blank" rel="noopener">gwm.co.za</a></td></tr>
+  </table>
+  <p class="note">"No public library found" means it was not on the pages we checked. It may still exist behind a dealer login or an owner account, and the dealer can always print or send one.</p>
+</section>
+
+<section>
+  <h2>Two rules before you click</h2>
+  <p class="body">An owner's manual is free to download and still the manufacturer's copyright. That gives you the right to read it and us the right to point at it, and nobody the right to put a copy on their own site. So we link, and we never host.</p>
+  <p class="body" style="margin-top:12px;">A VIN typed into the manufacturer's own page is normal; that is how the page finds the right manual for your vehicle. The same VIN typed into a site you have never heard of is not, and no free manual is worth that.</p>
+</section>
+
+<section>
+  <h2>The one free CNG manual in South Africa</h2>
+  <p class="body">Isuzu South Africa publishes the N-Series VL CNG owner's manual as a direct PDF, sitting beside the diesel manual on the same page. If you run a gas truck, or you are weighing one up, that is the manufacturer's own document on the fuel system, and it costs nothing to read.</p>
+  <p class="body" style="margin-top:12px;">CNG conversions with us are in development. If you want to be told when they open, say so on WhatsApp and we will keep you on the list.</p>
+  <a class="cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+register+my+interest+in+CNG+conversions">Register your interest in CNG</a>
+</section>
+
+<section>
+  <h2>Which manual do I need?</h2>
+  <ol>
+    <li><b>Find the VIN.</b> It is on the licence disc, at the base of the windscreen on the driver's side, and on the door jamb. Seventeen characters, no letters I, O or Q.</li>
+    <li><b>Pick your make above</b> and open the manufacturer's own page, not a search result that offers to host the file for you.</li>
+    <li><b>Enter the VIN on that page</b> if it asks. If it does not ask, take the model and year list and download the PDF.</li>
+  </ol>
+  <p class="note">A manual for a model year either side of yours is usually close enough for service intervals and fuses. It is not close enough for a torque figure or a wiring colour.</p>
+</section>
+
+<section>
+  <h2>What an owner's manual does not cover</h2>
+  <p class="body">An owner's manual covers operation, service intervals, fuses, bulbs and what to do when a warning light comes on. It is not a dealer repair manual: no wiring diagrams, no coding, no rebuild torque tables. That information is what the South African aftermarket rules are about.</p>
+  <h3>The rulebook</h3>
+  <p class="body">The Competition Commission's <i>Guidelines for Competition in the South African Automotive Aftermarket</i> were published in the Government Gazette on 4 October 2024 (No. 51352, Notice 5385) and have applied since 27 March 2025. Clause 12.2.1 requires manufacturers to give independent service providers technical information on terms no less favourable than their own dealers. Clause 12.2.3 lists what that covers: vehicle identification and service books, repair manuals, component and diagnosis information, wiring diagrams, fault codes, calibration data, diagnostic tool information, operational software, and part numbers on quotations and invoices.</p>
+  <p class="body" style="margin-top:12px;">One caution, because it matters if you are arguing with a dealer: these are guidelines under the Competition Act, not a standalone law, and they are not directly enforceable on their own. They are considered when the Act is interpreted. The practical route is a complaint, not an announcement that something is illegal.</p>
+  <div class="caveat"><p><b>Where to take it.</b> The Competition Commission for a refusal to supply technical information or parts to an independent workshop (<a href="https://www.compcom.co.za" target="_blank" rel="noopener">compcom.co.za</a>, ccsa@compcom.co.za, Form CC1). MIOSA for a consumer complaint (<a href="https://miosa.co.za/consumers" target="_blank" rel="noopener">miosa.co.za</a>). TEPA publishes a one-page FAQ for motorists and workshops (<a href="https://tepa.org.za/right-to-repair-faqs" target="_blank" rel="noopener">tepa.org.za</a>).</p></div>
+  <p class="body">Workshops pay for the deep data through erWin for Volkswagen and Audi, and through the trade catalogues such as TecDoc and HaynesPro. We name those; we do not scrape them, and we do not republish what they hold.</p>
+</section>
+
+<section>
+  <h2>3D-printable parts, with a hard line</h2>
+  <p class="body">3DCarParts lists 9&nbsp;668 free and on-demand designs, most uploads under a CC BY-NC 4.0 licence. Thingiverse and Printables carry more under their own licences. A printed trim clip, a bracket, a knob or a dust cap is a sensible repair for a part nobody stocks any more.</p>
+  <p class="body" style="margin-top:12px;">The line: <b>never fit a printed part to a brake, steering, suspension, airbag or fuel-system component.</b> Nothing printed is certified, and no licence makes it safe. Where a compulsory specification applies, lights, brakes, brake fluid, seals and tyres among them, a replacement part has to meet it.</p>
+  <p class="body" style="margin-top:12px;"><a href="https://3dcarparts.org/" target="_blank" rel="noopener">3DCarParts</a> · <a href="https://www.thingiverse.com/" target="_blank" rel="noopener">Thingiverse</a> · <a href="https://www.printables.com/" target="_blank" rel="noopener">Printables</a></p>
+</section>
+
+<section>
+  <h2>Free, or pirated?</h2>
+  <p class="body">"Free to download" is not "free to republish". Dozens of sites host manufacturer PDFs with no licence and dress the result up as a free workshop manual library. We do not link to them and we do not copy from them, because the words inside are the manufacturer's and the site is trading on them.</p>
+  <p class="body" style="margin-top:12px;">The tell is simple. A full dealer workshop manual for a late-model vehicle, offered for nothing, with no maker's name on the page. If it looks like the manufacturer's own file, it is, and it is there without permission.</p>
+</section>
+
+<section style="border-bottom:none;">
+  <h2>Stuck on a part that no longer exists?</h2>
+  <p class="body">That is the other half of this section: how to check a part number, what the brands actually promise, and what to do when the counter says the number is dead.</p>
+  <p class="body" style="margin-top:12px;"><a href="/discontinued-parts">When the dealer says discontinued &rarr;</a></p>
+  <p class="body" style="margin-top:16px;">Drive more than 3&nbsp;000&nbsp;km a month, about 100&nbsp;km a day? That is the distance at which a conversion starts to pay for itself.</p>
+  <a class="cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+about+a+conversion+for+my+vehicle.">Talk it through on WhatsApp</a>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <strong>Tabletop Conversions</strong> - vehicle parts and manuals page, links checked 31 December 2026.
+  <p style="margin:8px 0 0;">Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa</p>
+<p style="margin-top:14px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;"><a href='/'>Home</a> · <a href='/board'>Live board</a> · <a href='/fuel-tracker'>Fuel tracker</a> · <a href='/tracker'>Monthly data</a> · <a href='/economy'>Economy</a> · <a href='/data-centres'>Data centres &amp; electricity</a> · <a href='/car-parts-and-manuals'>Manuals &amp; parts</a> · <a href='/discontinued-parts'>Discontinued parts</a><br><a href="https://tabletopenterprises.co.za">A division of Tabletop Enterprises (Pty) Ltd - group website</a></p>
+<p style="margin-top:10px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;">Email <a href="mailto:info@tabletopconversions.co.za" style="color:var(--gold);">info@tabletopconversions.co.za</a> · WhatsApp <a href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through." style="color:var(--gold);">+27 65 681 4478</a></p>
+<p style="margin-top:14px;font-size:.72rem;">Information on this page is general. It is not a workshop manual and not a substitute for the manufacturer's instructions or a qualified technician. Never fit a 3D-printed part to a brake, steering, suspension, airbag or fuel-system component. Conversion work is done by a registered installer and complies with the applicable SANS standards and CoC requirements.</p>
+</div></footer>
+
+</body>
+</html>

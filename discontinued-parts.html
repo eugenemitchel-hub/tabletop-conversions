@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What to do when a vehicle part is discontinued in South Africa: how to check a part number, what the brands actually promise, your rights in order, and who to ask.">
+<title>When the dealer says discontinued - Tabletop Conversions</title>
+<style>
+:root{--indigo:#0B1325;--disc:#1B2745;--celadon:#A9CDBE;--gold:#F2B53A;--coral:#FF6B5B;--ice:#E9F2ED;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--indigo);color:var(--ice);line-height:1.6;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+a{color:var(--gold);}
+header{position:sticky;top:0;background:rgba(11,19,37,.96);border-bottom:1px solid var(--disc);padding:14px 0;z-index:50;}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;}
+.brand{font-family:Verdana,Geneva,sans-serif;font-weight:bold;font-size:1.05rem;color:var(--gold);}
+.brand small{display:block;color:var(--celadon);font-weight:normal;font-size:.7rem;}
+.nav-cta{border:2px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:30px;text-decoration:none;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;}
+.nav-cta:hover{background:var(--gold);color:var(--indigo);}
+h1{font-size:2rem;color:var(--ice);}
+h1 span{color:var(--gold);}
+h2{font-size:1.35rem;color:var(--gold);margin:0 0 14px;}
+section{padding:34px 0;border-bottom:1px solid var(--disc);}
+.body{font-size:1rem;color:var(--ice);}
+.note{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);line-height:1.5;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}
+th{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;color:var(--celadon);text-align:left;padding:8px 10px;border-bottom:2px solid var(--gold);}
+td{padding:10px;border-bottom:1px solid var(--disc);vertical-align:top;font-size:.92rem;}
+td b{color:var(--gold);}
+.caveat{border-left:3px solid var(--coral);background:var(--disc);padding:14px 18px;margin:16px 0;}
+.caveat p{margin:0;}
+footer{background:var(--disc);padding:34px 0;font-family:Verdana,Geneva,sans-serif;font-size:.78rem;color:var(--celadon);}
+footer strong{color:var(--gold);}
+/* tracker */
+.months{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+.mbtn{font-family:Verdana,Geneva,sans-serif;font-size:.78rem;background:var(--disc);color:var(--ice);border:1px solid var(--celadon);border-radius:20px;padding:7px 14px;cursor:pointer;}
+.mbtn:hover{border-color:var(--gold);}
+.mbtn.active{background:var(--gold);color:var(--indigo);border-color:var(--gold);font-weight:bold;}
+.mbtn .gapdot{color:var(--coral);}
+.yr{font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--celadon);margin:14px 0 4px;width:100%;}
+.val{font-size:1.05rem;color:var(--gold);font-weight:bold;white-space:nowrap;}
+.src-link{font-family:Verdana,Geneva,sans-serif;font-size:.75rem;}
+.gapval{color:var(--coral);font-weight:bold;}
+.pendval{color:var(--celadon);font-style:italic;}
+.banner{background:var(--disc);border:1px solid var(--coral);border-radius:8px;padding:12px 18px;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;color:var(--coral);margin-bottom:20px;}
+
+.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;flex-basis:100%;}
+.sitenav a{font-family:Verdana,Geneva,sans-serif;font-size:.72rem;color:#A9CDBE;text-decoration:none;border:1px solid rgba(169,205,190,.4);border-radius:20px;padding:6px 14px;}
+.sitenav a:hover{color:#F2B53A;border-color:#F2B53A;}
+.sitenav a.here{color:#0B1325;background:#F2B53A;border-color:#F2B53A;font-weight:bold;}
+.ind{background:#F4ECDD;color:#17120C;border:0;border-top:6px solid #17120C;border-radius:6px;padding:20px 20px 18px;margin:20px 0;font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif;}
+.ind h3{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:1.35rem;font-weight:800;color:#17120C;margin:0;letter-spacing:.01em;}
+.ind .sub{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6E6354;margin:2px 0 10px;}
+.ind .big{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:2.7rem;font-weight:800;line-height:1.05;color:#17120C;}
+.ind .big small{display:block;font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:600;color:#6E6354;margin-top:4px;}
+.verdict{display:inline-block;font-family:Inter,Arial,sans-serif;font-size:1rem;font-weight:800;margin:10px 0 4px;padding:0;background:none!important;border-radius:0;}
+.v-bad{color:#C8322B;}
+.v-flat{color:#A86A00;}
+.ind dl{margin-top:8px;}
+.ind dt{font-family:Montserrat,Verdana,Arial,sans-serif;font-size:.78rem;font-weight:800;color:#17120C;text-transform:uppercase;letter-spacing:.03em;margin-top:16px;}
+.ind dd{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:1.28rem;line-height:1.38;font-weight:700;color:#17120C;margin-top:3px;}
+.ind dd b{font-weight:800;}
+.ind .note{color:#6E6354;border-top:2px solid #17120C;padding-top:10px;margin-top:18px!important;font-family:Inter,Arial,sans-serif;font-size:.74rem;}
+.ind .note a{color:#17120C;}
+
+ol,ul{margin:14px 0 0 22px;}
+li{margin:0 0 11px;font-size:.95rem;}
+.b{font-family:Verdana,Geneva,sans-serif;font-size:.68rem;border:1px solid var(--celadon);color:var(--celadon);border-radius:20px;padding:2px 9px;white-space:nowrap;display:inline-block;}
+.b.d{background:var(--gold);border-color:var(--gold);color:var(--indigo);font-weight:bold;}
+h3{font-size:1.05rem;color:var(--ice);margin:22px 0 8px;}
+.cta{display:inline-block;margin:16px 0 0;font-family:Verdana,Geneva,sans-serif;font-size:.8rem;font-weight:bold;border:2px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:30px;text-decoration:none;}
+.cta:hover{background:var(--gold);color:var(--indigo);}
+td a,th a{color:var(--gold);}
+@media(max-width:720px){
+  .sitenav{gap:6px;}
+  .sitenav a{font-size:.7rem;padding:5px 9px;}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;}
+  table.stack th{display:none;}
+  table.stack tr{padding:16px 0;border-bottom:1px solid var(--disc);}
+  table.stack td{border:0;padding:2px 0;font-size:.95rem;}
+  table.stack td:first-child{font-size:1.05rem;margin-bottom:2px;}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Tabletop Conversions<small>Drive past the fuel price.</small></div>
+  <nav class="sitenav" aria-label="Site pages"><a href='/'>Home</a><a href='/board'>Live board</a><a href='/fuel-tracker'>Fuel tracker</a><a href='/tracker'>Monthly data</a><a href='/economy'>Economy</a><a href='/data-centres'>Data centres &amp; electricity</a><a href='/car-parts-and-manuals'>Manuals &amp; parts</a><a class='here' href='/discontinued-parts'>Discontinued parts</a></nav>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h1>When the dealer says <span>discontinued</span></h1>
+  <p class="body">No manufacturer publishes a discontinued-parts list for South Africa. There is no register, no feed and no alert. What exists is a counter you can ask at, a few trade platforms, the parts finders, and the trade press. This page puts the check in one place, in the order that gets you an answer fastest, and says plainly what the brands do and do not promise.</p>
+  <p class="note" style="margin-top:10px">Sources checked 1 January 2027. Every figure below names its publisher and the date of the document.</p>
+</section>
+
+<section>
+  <h2>First, what the answer at the counter means</h2>
+  <p class="body">The words matter, and they are not interchangeable. Before you act on "discontinued", make sure that is what you were told.</p>
+  <table class="stack">
+    <tr><th>What you are told</th><th>What it means</th><th>What to do</th></tr>
+    <tr><td><b>Current number, in stock</b></td><td>The part is available</td><td>Buy it, or price the aftermarket against it</td></tr>
+    <tr><td><b>Superseded number</b></td><td>The old number was replaced; the part is still supplied</td><td>Ask for the full supersession chain and any fitting change</td></tr>
+    <tr><td><b>An assembly replaces the component</b></td><td>The small part is gone; the whole unit is sold</td><td>Price the assembly and check what else it needs</td></tr>
+    <tr><td><b>Backorder, with a date</b></td><td>It will come</td><td>Decide whether the vehicle can wait</td></tr>
+    <tr><td><b>Backorder, no date</b></td><td>Nobody will commit to one</td><td>Treat it as gone and work down this page</td></tr>
+    <tr><td><b>NLA or discontinued, no successor</b></td><td>The manufacturer has stopped supplying it</td><td>Steps 4 to 9 below</td></tr>
+    <tr><td><b>"Not stocked"</b></td><td>It may well exist somewhere else</td><td>Another dealer, another country, the aftermarket</td></tr>
+    <tr><td><b>Only a general search returns nothing</b></td><td>This is not proof of anything</td><td>Ask the dealer by VIN before you conclude</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Check a part in this order</h2>
+  <p class="body">Before you start, you need two things: the VIN, off the licence disc or the windscreen, and the original part number, off the old part, an invoice or the dealer. If all you have is the old number, ask for the supersession chain, because several numbers can lead to one current number.</p>
+  <ol>
+    <li><b>The dealer counter, by VIN.</b> Ask six things: the current number for this VIN; whether the original was superseded and the full chain; whether the replacement is a direct part, a revised part or a complete assembly; whether it is in stock in South Africa and if not, at which depot or in which country; the price and the lead time; and whether the number is NLA. Get the answer in writing, by email or WhatsApp, because a written answer is the thing you can act on later.</li>
+    <li><b>Another dealer, or another province.</b> Stock is not shared automatically across every dealer group. The Motus franchises, which include Hyundai, Kia, Isuzu, Mitsubishi, Renault and Nissan's competitors' networks, can be searched at <a href="https://partslocator.motusgroup.co.za" target="_blank" rel="noopener">partslocator.motusgroup.co.za</a>. Free.</li>
+    <li><b>An independent workshop.</b> Under the 2024 aftermarket guidelines an RMI, SAMBRA or MIWA workshop can buy the original part, and many quote faster than a dealer counter.</li>
+    <li><b>Global lookups by part number.</b> <a href="https://partsouq.com" target="_blank" rel="noopener">PartSouq</a> shows price, stock and dispatch time; <a href="https://www.amayama.com" target="_blank" rel="noopener">Amayama</a> marks a part discontinued and, where one exists, lists the genuine replacement; <a href="https://www.megazip.net" target="_blank" rel="noopener">Megazip</a> sources hard-to-find original parts. This tells you whether the part exists anywhere. Free to check; add shipping, 15% VAT and duty if you buy.</li>
+    <li><b>The South African aftermarket, by OE number.</b> <a href="https://goldwagen.com/parts-finder" target="_blank" rel="noopener">Goldwagen</a>, <a href="https://autozoneonline.co.za/all-parts" target="_blank" rel="noopener">AutoZone</a> for the OE cross-reference, <a href="https://onepart.co.za/tools/part-search" target="_blank" rel="noopener">OnePart</a>, <a href="https://startmycar.co.za" target="_blank" rel="noopener">StartMyCar</a>, <a href="https://alert.co.za/parts" target="_blank" rel="noopener">Alert Engine Parts</a> and <a href="https://masterparts.com" target="_blank" rel="noopener">Masterparts</a>. A hit here is an alternative, not a genuine part: check the brand, the warranty, and the compulsory specification where one applies.</li>
+    <li><b>The make specialists.</b> <a href="https://mpdm.co.za" target="_blank" rel="noopener">Mandarin Parts Distributors</a> for Mahindra, Tata, Suzuki, GWM, Haval and Geely; <a href="https://parts-mall.co.za" target="_blank" rel="noopener">Parts-Mall</a> for older Korean makes, Chevrolet and Daewoo; <a href="https://autolinkpartsint.co.za" target="_blank" rel="noopener">Auto Link</a> for Tata and Mahindra; <a href="https://aceauto.co.za" target="_blank" rel="noopener">Ace Auto</a> for new and used across makes.</li>
+    <li><b>Request a part, for used and new old stock.</b> <a href="https://looking4spares.co.za/parts-request" target="_blank" rel="noopener">Looking4Spares</a> sends one request to 200 scrapyards and suppliers; SpareLink ZA, Vinstore, Assist247 and Spares Direct work the same way. Give make, model, year, engine, VIN, part number and a photograph. Free to ask; a deposit if you order.</li>
+    <li><b>The obsolete stock shelves.</b> Old dealer stock ends up discounted at places like BB Marketplace's obsolete stock page and the bigger scrapyards. Verify condition and fitment, and remember there is no warranty on used.</li>
+    <li><b>If it is genuinely gone,</b> repair or remanufacture the original; have it made, by machining or printing, but never for a brake, steering, suspension, airbag or fuel-system component; import it from a breaker abroad using the same part number; or use the owner's manual to identify a part that fits from another model. That last route is where the <a href="/car-parts-and-manuals">manuals section</a> earns its place.</li>
+    <li><b>Write the outcome down.</b> Number, status, source, date, price. The next person, or the next vehicle, should not have to do this twice.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What the brands actually promise</h2>
+  <p class="body">These are the companies' own statements, with the date they were published. None of them is a legal guarantee, and none covers every electronic module on every trim.</p>
+  <table class="stack">
+    <tr><th>Brand</th><th>What it says</th><th>Source</th></tr>
+    <tr><td><b>Toyota</b></td><td>Parts for all Toyota, Lexus and Hino vehicles for 15 years after they are sold, and longer where there is demand. Its Africa Parts Centre in Boksburg stocks 2,7 million items and 700&nbsp;000 part numbers.</td><td><a href="https://www.news24.com/life/motoring/news/toyota-back-on-track-opens-massive-r365m-parts-warehouse-the-largest-in-sa-20220729" target="_blank" rel="noopener">News24</a>, 29 July 2022</td></tr>
+    <tr><td><b>BMW</b></td><td>"If there are a minimum of two picks a year on a part, as long as it is available from Germany, we will stock it." The Waterfall distribution centre holds about 1,5 million parts for 70 dealers in Sub-Saharan Africa.</td><td><a href="https://www.sowetan.co.za/motoring/2026-07-16-a-look-inside-bmw-south-africas-huge-parts-warehouse" target="_blank" rel="noopener">Sowetan</a>, 16 July 2026</td></tr>
+    <tr><td><b>Nissan</b></td><td>The NP200 ended production in March 2024 after 16 years at Rosslyn and now has its own Model Discontinued page. Since October 2026 the Value Advantage range puts service kits and filters for the NP300 Hardbody and NP200 at dealers and MIWA workshops.</td><td><a href="https://www.nissan.co.za/vehicles/discontinued-models/np200.html" target="_blank" rel="noopener">nissan.co.za</a> · <a href="https://thenational.co.za/lifestyle/2026-10-14-cheap-parts-or-oem-quality-nissan-tackles-the-aftermarket-dilemma" target="_blank" rel="noopener">The National</a>, 14 October 2026</td></tr>
+    <tr><td><b>The industry figure</b></td><td>Parts are "generally available for a minimum of 10 years through the manufacturer itself and then longer through parallel processes", according to the NADA chairperson. That is industry practice, not a statute, and it is not a rule any brand is bound by.</td><td><a href="https://www.ewn.co.za/2026/11/11/what-happens-when-your-car-is-discontinued" target="_blank" rel="noopener">EWN</a>, 11 November 2026</td></tr>
+    <tr><td><b>Jetour</b></td><td>A 97 to 98% parts fill rate in 2026, a 5&nbsp;000&nbsp;m² parts distribution centre in Midrand, and 95,5% of its dealers rating service and major parts availability acceptable in the NADA survey.</td><td><a href="https://dealerfloor.co.za/industry-news/jetour-points-to-parts-fill-rate-as-scrutiny-of-chinese-brands-continues" target="_blank" rel="noopener">Dealerfloor</a>, 12 November 2026</td></tr>
+    <tr><td><b>Chery</b></td><td>A Gauteng owner of a Tiggo 7 plug-in hybrid waited five months after a minor accident while parts shortages and incorrect parts were sorted out.</td><td><a href="https://www.businessday.co.za/motoring/2026-05-21-chery-customers-five-month-wait-raises-questions-over-sa-support-network" target="_blank" rel="noopener">Business Day</a>, 21 May 2026</td></tr>
+    <tr><td><b>A broker's warning</b></td><td>KPC Brokers told clients on 5 November 2026 of a "massive delay on certain vehicle parts", naming Chery, Omoda and Jetour as having no parts available and GWM and Haval as delayed. Changan disputed the notice.</td><td><a href="https://www.citizen.co.za/business/chery-gwm-brands-face-parts-supply-delays" target="_blank" rel="noopener">The Citizen</a>, 5 November 2026</td></tr>
+  </table>
+  <p class="note">Read the difference between the rows. Toyota and BMW have written positions. The 10-year figure is what the trade says it does. A fill rate is a snapshot of how many dealer requests a brand met from stock, not a promise about a part that has been retired.</p>
+</section>
+
+<section>
+  <h2>Why it is happening now</h2>
+  <p class="body">Parts scarcity in South Africa is no longer only about old vehicles. It is model churn and new brands, on top of an ageing parc and an import-dependent supply chain.</p>
+  <ul>
+    <li>The vehicle parc reached 13,7 million at the end of 2025, up 2,4% on the year; of those, passenger cars are 8,2 million, or 59,8%.</li>
+    <li>The average passenger car in the parc is 10 years and 8 months old. 28% are older than 15 years and 75% are more than five years old.</li>
+    <li>R107,5bn of automotive parts were imported in 2025, up 57,4% from R68,3bn in 2021.</li>
+    <li>The aftermarket was worth about R197bn in 2025.</li>
+    <li>Chinese brands went from 8 in 2024 to 15 in 2025 and took 19,1% of passenger and light commercial sales in the first quarter of 2026.</li>
+  </ul>
+  <p class="note" style="margin-top:12px">All five from <a href="https://www.bdo.co.za/getmedia/3e4e9633-f9d9-4f55-931b-0ce592314c80/Automotive-Report2026-(1).pdf" target="_blank" rel="noopener">BDO, <i>South Africa's automotive aftermarket</i></a>, 29 October 2026, which draws on NAAMSA data.</p>
+  <p class="body" style="margin-top:14px;">And the part that makes scarcity expensive: Fidelity ADT and Cartrack link the discontinued NP200 and Almera to ongoing parts-motivated theft, with the illicit parts trade estimated at R442m a year (<a href="https://businesstech.co.za/news/motoring/888331/hijackers-are-still-targeting-these-discontinued-cars-in-south-africa" target="_blank" rel="noopener">BusinessTech</a>, 21 December 2026). A part that is no longer made is a part worth stealing.</p>
+</section>
+
+<section>
+  <h2>Your rights, in this order</h2>
+  <ol>
+    <li><b>The dealer or importer, in writing.</b> Ask for the status of the part number in writing: current number, supersession, NLA, expected date. A recordable answer is the only thing you can act on.</li>
+    <li><b>The brand's customer care.</b> Most publish a number and an address, and a case number moves things along.</li>
+    <li><b>MIOSA</b>, the Motor Industry Ombudsman of South Africa, for a consumer complaint once the dealer and the brand have had their chance (<a href="https://miosa.co.za/consumers" target="_blank" rel="noopener">miosa.co.za</a>).</li>
+    <li><b>The Competition Commission</b> if a manufacturer or dealer refuses to supply original parts to an independent workshop, or squeezes parts supply. Form CC1, ccsa@compcom.co.za, <a href="https://www.compcom.co.za" target="_blank" rel="noopener">compcom.co.za</a>.</li>
+    <li><b>The National Consumer Commission</b> for prohibited conduct under the Consumer Protection Act 68 of 2008.</li>
+  </ol>
+  <div class="caveat"><p><b>One caution.</b> The Competition Commission's aftermarket guidelines are guidelines under the Competition Act, not a standalone law, and they are not directly enforceable on their own. They are considered when the Act is interpreted, which is why the route above ends in a complaint rather than in a demand.</p></div>
+</section>
+
+<section style="border-bottom:none;">
+  <h2>Stuck on a part right now?</h2>
+  <p class="body">Send us the VIN and the part number on WhatsApp, or mail them to us, and we will tell you which of the routes above to try first. We are not a parts shop and we do not sell other people's catalogues.</p>
+  <p class="body" style="margin-top:14px;">Looking for the manufacturer's own manual first? That is the <a href="/car-parts-and-manuals">vehicle parts and manuals</a> page: eleven makes, and which of them publish a free manual you can download today.</p>
+  <a class="cta" href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+am+stuck+on+a+part.+My+VIN+and+part+number+are%3A">Send a VIN and part number</a>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <strong>Tabletop Conversions</strong> - discontinued parts page, sources checked 31 December 2026.
+  <p style="margin:8px 0 0;">Tabletop Conversions is a division of Tabletop Enterprises (Pty) Ltd · Registration 2024/708106/07 · Cape Town, South Africa</p>
+<p style="margin-top:14px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;"><a href='/'>Home</a> · <a href='/board'>Live board</a> · <a href='/fuel-tracker'>Fuel tracker</a> · <a href='/tracker'>Monthly data</a> · <a href='/economy'>Economy</a> · <a href='/data-centres'>Data centres &amp; electricity</a> · <a href='/car-parts-and-manuals'>Manuals &amp; parts</a> · <a href='/discontinued-parts'>Discontinued parts</a><br><a href="https://tabletopenterprises.co.za">A division of Tabletop Enterprises (Pty) Ltd - group website</a></p>
+<p style="margin-top:10px;font-family:Verdana,Geneva,sans-serif;font-size:.75rem;">Email <a href="mailto:info@tabletopconversions.co.za" style="color:var(--gold);">info@tabletopconversions.co.za</a> · WhatsApp <a href="https://wa.me/27656814478?text=Hello+Eugene%2C+I+would+like+to+talk+it+through." style="color:var(--gold);">+27 65 681 4478</a></p>
+<p style="margin-top:14px;font-size:.72rem;">Information on this page is general. It is not a workshop manual and not a substitute for the manufacturer's instructions or a qualified technician. Never fit a 3D-printed part to a brake, steering, suspension, airbag or fuel-system component. Conversion work is done by a registered installer and complies with the applicable SANS standards and CoC requirements.</p>
+</div></footer>
+
+</body>
+</html>
